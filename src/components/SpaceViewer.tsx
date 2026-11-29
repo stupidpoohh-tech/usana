@@ -1,12 +1,11 @@
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUp, ArrowDown, ArrowUpRight, DoorOpen, Plus, Sparkles, ImageOff } from 'lucide-react';
-import type { Connection, ContentIndex, DiscoverPoint, ExperiencePoint, Floor, Media, Space, TransitionType, Viewpoint } from '../content';
+import { ArrowUp, ArrowDown, ArrowUpRight, DoorOpen, Plus, ImageOff } from 'lucide-react';
+import type { Connection, ContentIndex, DiscoverPoint, Floor, Media, Space, TransitionType, Viewpoint } from '../content';
 import { asset, assetSet, mediaOf } from '../content';
 import { useElementSize } from '../hooks';
 import { usePanZoom, type View } from '../usePanZoom';
 import type { Intent } from '../state';
-import { BreezeFx, FruitBathFx, LoylyFx } from './Experience';
 import { FloorCrop } from './FloorCrop';
 
 export interface ViewerHandle {
@@ -31,13 +30,10 @@ interface Props {
   viewpoint?: Viewpoint;
   hotspotsVisible: boolean;
   activeId?: string;
-  loylyRun: number;
-  fxOn?: { type: ExperiencePoint['type']; x: number; y: number } | null;
   enterIntent: Intent | null;
   leaving: Leaving | null;
   wide: boolean;
   onDiscover: (p: DiscoverPoint) => void;
-  onExperience: (p: ExperiencePoint) => void;
   onMove: (c: Connection) => void;
   onScale?: (s: number, min: number) => void;
 }
@@ -120,7 +116,7 @@ export const SpaceViewer = forwardRef<ViewerHandle, Props>(function SpaceViewer(
 
 /** 실제 이미지 한 장과 그 위의 핫스팟 */
 const Scene = forwardRef<ViewerHandle, Props & { media?: Media }>(function Scene(
-  { space, floor, index, viewpoint, media, hotspotsVisible, activeId, loylyRun, fxOn, leaving, wide, onDiscover, onExperience, onMove, onScale },
+  { space, floor, index, viewpoint, media, hotspotsVisible, activeId, leaving, wide, onDiscover, onMove, onScale },
   ref,
 ) {
   const outer = useRef<HTMLDivElement>(null);
@@ -186,7 +182,6 @@ const Scene = forwardRef<ViewerHandle, Props & { media?: Media }>(function Scene
   const mid = media?.id;
   const moves = modelMode ? [] : space.connections.filter((c) => c.sourceMediaId === mid && typeof c.hotspotX === 'number');
   const discovers = modelMode ? [] : (space.discoverPoints ?? []).filter((p) => p.sourceMediaId === mid);
-  const experiences = modelMode ? [] : (space.experiencePoints ?? []).filter((p) => p.sourceMediaId === mid);
   const inv = 1 / pz.s;
   // 화면 밖으로 잘리지 않게, 보이는 영역 가장자리 안쪽으로 끌어와 방향만 알려준다
   const edge = (x: number, y: number, room = 120) => {
@@ -253,14 +248,6 @@ const Scene = forwardRef<ViewerHandle, Props & { media?: Media }>(function Scene
                 </span>
               ))}
 
-            {fxOn?.type === 'fruit-bath' && <FruitBathFx x={fxOn.x} y={fxOn.y} />}
-            {fxOn?.type === 'outdoor-rest' && <BreezeFx x={fxOn.x} y={fxOn.y} />}
-            {experiences
-              .filter((p) => p.type === 'loyly')
-              .map((p) => (
-                <LoylyFx key={p.id} x={p.hotspotX} y={p.hotspotY} run={loylyRun} />
-              ))}
-
             <AnimatePresence>
               {hotspotsVisible && !leaving && (
                 <motion.div className="hs-layer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, delay: 0.35 }}>
@@ -272,17 +259,6 @@ const Scene = forwardRef<ViewerHandle, Props & { media?: Media }>(function Scene
                       <span className="hs-tip">{p.label}</span>
                     </div>
                   ))}
-                  {experiences.map((p) => {
-                    const e = edge(p.hotspotX, p.hotspotY);
-                    return (
-                    <div key={p.id} className={`hs-anchor hs-side-${e.side} ${activeId === p.id ? 'is-active' : ''}`} style={{ left: e.left, top: e.top, transform: `scale(${inv})` }}>
-                      <button type="button" className="hs hs-experience" onClick={() => onExperience(p)}>
-                        <Sparkles size={15} />
-                        <span>{p.label}</span>
-                      </button>
-                    </div>
-                    );
-                  })}
                   {moves.map((c, i) => {
                     const t = c.targetSpaceId ? index.spaceById.get(c.targetSpaceId) : undefined;
                     const tf = c.targetFloorId ? index.floorById.get(c.targetFloorId) : undefined;
@@ -302,7 +278,6 @@ const Scene = forwardRef<ViewerHandle, Props & { media?: Media }>(function Scene
           </div>
         )}
       </div>
-      {fxOn?.type === 'window-view' && <div className="fx-vignette" aria-hidden />}
     </div>
   );
 });

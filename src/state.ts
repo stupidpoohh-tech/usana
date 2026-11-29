@@ -5,8 +5,6 @@ import type { TransitionType } from './content';
  * 로그인·서버 없이 sessionStorage에 보관하고, 막혀 있으면 메모리로만 유지한다.
  */
 export interface Session {
-  /** 럭키 드로우로 뽑은 가상 번호 */
-  lucky?: number;
   /** 이용 안내 필터 */
   mode: 'weekday' | 'weekend';
   /** 투어 중 다른 공간으로 벗어났을 때 돌아갈 단계 */

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { ArrowDown, ArrowUp, Download, Eye, Monitor, Plus, Save, Smartphone, Trash2, Upload, X, RotateCcw, Crosshair } from 'lucide-react';
 import raw from '../data/tour.json';
-import type { Category, Content, ExperienceType, Floor, Media, Space, Tour, TourStep, TransitionType, VerificationStatus } from '../content';
-import { CATEGORY_LABEL, DRAFT_KEY, EXPERIENCE_LABEL, TRANSITION_LABEL, loadContent, mediaOf, stepsOf } from '../content';
+import type { Category, Content, Floor, Media, Space, Tour, TourStep, TransitionType, VerificationStatus } from '../content';
+import { CATEGORY_LABEL, DRAFT_KEY, TRANSITION_LABEL, loadContent, mediaOf, stepsOf } from '../content';
 import { useFitBox } from '../hooks';
 import './editor.css';
 
@@ -309,9 +309,8 @@ function PointCanvas({ src, ratio, points, selectedId, onSelect, onMove, onAdd }
 }
 
 /* ───────── 공간 폼 ───────── */
-type PointList = 'connections' | 'discoverPoints' | 'experiencePoints' | 'viewpoints';
+type PointList = 'connections' | 'discoverPoints' | 'viewpoints';
 const TRANSITIONS: TransitionType[] = ['door', 'walk', 'stairs-up', 'stairs-down', 'map'];
-const EXPERIENCES: ExperienceType[] = ['lucky-draw', 'loyly', 'fruit-bath', 'outdoor-rest', 'window-view'];
 const STATUSES: VerificationStatus[] = ['official', 'provisional', 'unverified'];
 const lines = (v?: string[]) => (v ?? []).join('\n');
 const toLines = (s: string) => s.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -350,11 +349,10 @@ function SpaceForm({ space, content, onChange, onRename, onDelete }: {
     const mid = placingInfo.media.id;
     const pts: Point[] = [];
     (space.discoverPoints ?? []).forEach((p) => p.sourceMediaId === mid && pts.push({ id: `d-${p.id}`, x: p.hotspotX, y: p.hotspotY, label: '+', title: p.label }));
-    (space.experiencePoints ?? []).forEach((p) => p.sourceMediaId === mid && pts.push({ id: `e-${p.id}`, x: p.hotspotX, y: p.hotspotY, label: '★', title: p.label }));
     space.connections.forEach((c, i) => c.sourceMediaId === mid && typeof c.hotspotX === 'number' && pts.push({ id: `c-${i}`, x: c.hotspotX, y: c.hotspotY ?? 50, label: '→', title: c.label }));
     return pts;
   })();
-  const currentKey = placing ? `${placing.list === 'discoverPoints' ? 'd' : placing.list === 'experiencePoints' ? 'e' : placing.list === 'connections' ? 'c' : 'v'}-${placing.list === 'connections' ? placing.index : (placingInfo?.item.id as string)}` : '';
+  const currentKey = placing ? `${placing.list === 'discoverPoints' ? 'd' : placing.list === 'connections' ? 'c' : 'v'}-${placing.list === 'connections' ? placing.index : (placingInfo?.item.id as string)}` : '';
   const pin = (list: PointList, index: number) => (
     <button className={`ed-icon ${placing?.list === list && placing.index === index ? 'on' : ''}`} title="이미지 위에 위치 찍기" onClick={() => setPlacing(placing?.list === list && placing.index === index ? undefined : { list, index })}>
       <Crosshair size={14} />
@@ -450,38 +448,6 @@ function SpaceForm({ space, content, onChange, onRename, onDelete }: {
       ))}
       <button className="ed-add" onClick={() => onChange((s) => (s.discoverPoints = [...(s.discoverPoints ?? []), { id: `point${(s.discoverPoints?.length ?? 0) + 1}`, label: '새 포인트', description: '', sourceMediaId: allMedia[0]?.id ?? '', hotspotX: 50, hotspotY: 50, focusZoom: 2 }]))}>
         <Plus size={14} /> 발견 포인트 추가
-      </button>
-
-      <h3>체험 포인트 <small>{space.experiencePoints?.length ?? 0}</small></h3>
-      {(space.experiencePoints ?? []).map((p, i) => (
-        <div key={i} className="ed-card">
-          <div className="ed-row">
-            <Field label="id"><input value={p.id} onChange={(e) => onChange((s) => (s.experiencePoints![i].id = e.target.value))} /></Field>
-            <Field label="유형">
-              <select value={p.type} onChange={(e) => onChange((s) => (s.experiencePoints![i].type = e.target.value as ExperienceType))}>
-                {EXPERIENCES.map((t) => <option key={t} value={t}>{EXPERIENCE_LABEL[t]} ({t})</option>)}
-              </select>
-            </Field>
-            <button className="ed-icon" onClick={() => onChange((s) => s.experiencePoints!.splice(i, 1))}><Trash2 size={14} /></button>
-          </div>
-          <Field label="버튼 이름"><input value={p.label} onChange={(e) => onChange((s) => (s.experiencePoints![i].label = e.target.value))} /></Field>
-          <Field label="안내 문구"><textarea rows={2} value={p.description} onChange={(e) => onChange((s) => (s.experiencePoints![i].description = e.target.value))} /></Field>
-          <Field label="이미지">{mediaSelect(p.sourceMediaId, (m) => onChange((s) => (s.experiencePoints![i].sourceMediaId = m ?? '')), '선택…')}</Field>
-          <div className="ed-row">
-            <Field label="x %"><input type="number" step="0.1" value={p.hotspotX} onChange={(e) => onChange((s) => (s.experiencePoints![i].hotspotX = Number(e.target.value)))} /></Field>
-            <Field label="y %"><input type="number" step="0.1" value={p.hotspotY} onChange={(e) => onChange((s) => (s.experiencePoints![i].hotspotY = Number(e.target.value)))} /></Field>
-            <Field label="확대"><input type="number" step="0.1" value={p.focusZoom ?? ''} onChange={(e) => onChange((s) => (s.experiencePoints![i].focusZoom = e.target.value === '' ? undefined : Number(e.target.value)))} /></Field>
-            {pin('experiencePoints', i)}
-          </div>
-          <Field label="설정 (JSON)">
-            <textarea rows={2} defaultValue={p.configuration ? JSON.stringify(p.configuration) : ''} onBlur={(e) => {
-              try { const v = e.target.value.trim() ? JSON.parse(e.target.value) : undefined; onChange((s) => (s.experiencePoints![i].configuration = v)); } catch { alert('JSON 형식이 아닙니다.'); }
-            }} />
-          </Field>
-        </div>
-      ))}
-      <button className="ed-add" onClick={() => onChange((s) => (s.experiencePoints = [...(s.experiencePoints ?? []), { id: `xp${(s.experiencePoints?.length ?? 0) + 1}`, type: 'window-view', label: '새 체험', description: '', sourceMediaId: allMedia[0]?.id ?? '', hotspotX: 50, hotspotY: 50, focusZoom: 2 }]))}>
-        <Plus size={14} /> 체험 포인트 추가
       </button>
 
       <h3>이어지는 공간</h3>
@@ -668,7 +634,6 @@ function TourForm({ content, update }: { content: Content; update: (fn: (d: Cont
       <h3>단계 <small>{steps.length}</small></h3>
       <ol className="ed-steps">
         {steps.map((st, i) => {
-          const sp = content.spaces.find((x) => x.id === st.spaceId);
           return (
             <li key={`${st.id}-${i}`} className="ed-card">
               <div className="ed-row">
@@ -680,12 +645,6 @@ function TourForm({ content, update }: { content: Content; update: (fn: (d: Cont
               <Field label="단계 제목"><input value={st.title ?? ''} onChange={(e) => edit((s) => (s[i].title = e.target.value || undefined))} /></Field>
               <Field label="단계 안내 문구 (비우면 공간 진입 문구)"><textarea rows={2} value={st.entranceCopy ?? ''} onChange={(e) => edit((s) => (s[i].entranceCopy = e.target.value || undefined))} /></Field>
               <div className="ed-row">
-                <Field label="권장 체험">
-                  <select value={st.suggestedExperience ?? ''} onChange={(e) => edit((s) => (s[i].suggestedExperience = e.target.value || undefined))}>
-                    <option value="">없음</option>
-                    {(sp?.experiencePoints ?? []).map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
-                  </select>
-                </Field>
                 <Field label="들어올 때 이동 유형">
                   <select value={st.transitionType ?? ''} onChange={(e) => edit((s) => (s[i].transitionType = (e.target.value || undefined) as TransitionType | undefined))}>
                     <option value="">자동</option>

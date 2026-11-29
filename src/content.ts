@@ -10,7 +10,6 @@ export type Category = 'sauna' | 'water' | 'shower' | 'locker' | 'outdoor' | 're
 /** official: 공식 소개글로 확인 / provisional: 건축 이미지로 추정 / unverified: 명칭·용도 미확인 */
 export type VerificationStatus = 'official' | 'provisional' | 'unverified';
 export type TransitionType = 'door' | 'walk' | 'stairs-up' | 'stairs-down' | 'map';
-export type ExperienceType = 'lucky-draw' | 'loyly' | 'fruit-bath' | 'outdoor-rest' | 'window-view';
 
 export interface MediaViewpoint {
   label?: string;
@@ -52,18 +51,6 @@ export interface DiscoverPoint {
   hotspotY: number;
   focusZoom?: number;
   detailMediaId?: string;
-}
-
-export interface ExperiencePoint {
-  id: string;
-  type: ExperienceType;
-  label: string;
-  description: string;
-  sourceMediaId: string;
-  hotspotX: number;
-  hotspotY: number;
-  focusZoom?: number;
-  configuration?: Record<string, unknown>;
 }
 
 export interface UsageGuide {
@@ -121,7 +108,6 @@ export interface Space {
   story?: string[];
   viewpoints?: Viewpoint[];
   discoverPoints?: DiscoverPoint[];
-  experiencePoints?: ExperiencePoint[];
   usageGuide?: UsageGuide;
   sourceId?: string;
   verificationStatus?: VerificationStatus;
@@ -153,8 +139,6 @@ export interface TourStep {
   spaceId: string;
   title?: string;
   entranceCopy?: string;
-  /** 이 단계에서 권하는 체험 (experiencePoints[].id) */
-  suggestedExperience?: string;
   nextStepId?: string;
   /** 이 단계로 들어올 때의 이동 연출 */
   transitionType?: TransitionType;
@@ -187,7 +171,6 @@ export interface Copy {
   modelView?: string;
   guideNote?: string;
   tourOff?: string;
-  luckyNote?: string;
   place: string;
   address: string;
   instagram: string;
@@ -239,14 +222,6 @@ export const TRANSITION_LABEL: Record<TransitionType, string> = {
   'stairs-up': '위층으로',
   'stairs-down': '아래층으로',
   map: '지도로',
-};
-
-export const EXPERIENCE_LABEL: Record<ExperienceType, string> = {
-  'lucky-draw': '럭키 드로우',
-  loyly: '수동 뢰윌리',
-  'fruit-bath': '계절 과일탕',
-  'outdoor-rest': '외기욕',
-  'window-view': '멍때리기',
 };
 
 export function makeIndex(content: Content) {

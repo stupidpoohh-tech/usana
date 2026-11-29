@@ -22,8 +22,7 @@
     "nextFloor": "2층 이야기는 공식 소개가 올라오면 이어집니다.",
     "modelView": "건축 모형에서 가까이 들여다본 모습입니다.",
     "guideNote": "공식 소개글 기준이며, 운영 정보는 바뀔 수 있어요. 온라인에서는 평일·주말과 관계없이 모든 공간을 둘러볼 수 있습니다.",
-    "tourOff": "가이드 투어에서 잠시 벗어났어요.",
-    "luckyNote": "온라인 투어용 가상 번호예요. 실제 라커 배정이나 예약과는 연결되지 않습니다."
+    "tourOff": "가이드 투어에서 잠시 벗어났어요."
   },
   "characters": [
     {
@@ -147,7 +146,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "b1-bath",
@@ -162,7 +162,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "b1-shower",
@@ -177,7 +178,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "b1-locker",
@@ -192,7 +194,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "1f-garden",
@@ -325,7 +328,6 @@
           "focusZoom": 1.8
         }
       ],
-      "experiencePoints": [],
       "usageGuide": {
         "title": "외기욕 데크 이용 팁",
         "weekday": [
@@ -435,18 +437,6 @@
           "focusZoom": 2
         }
       ],
-      "experiencePoints": [
-        {
-          "id": "rest",
-          "type": "outdoor-rest",
-          "label": "의자에 앉아보기",
-          "description": "차올랐던 열기가 땀방울과 함께 천천히 식어가며 몸과 마음이 한 겹 가벼워지는 감각을 만납니다.",
-          "sourceMediaId": "1f-deck-overview",
-          "hotspotX": 50,
-          "hotspotY": 56,
-          "focusZoom": 2.6
-        }
-      ],
       "usageGuide": {
         "title": "외기욕 데크 이용 팁",
         "weekday": [
@@ -554,7 +544,6 @@
           "focusZoom": 2
         }
       ],
-      "experiencePoints": [],
       "usageGuide": {
         "title": "1층 로비 이용 팁",
         "weekday": [
@@ -614,7 +603,7 @@
       "category": "rest",
       "hotspotX": 56,
       "hotspotY": 21,
-      "entranceCopy": "우사나의 시작과 끝을 함께하는 리셉션. 오늘의 행운 번호를 뽑아볼까요?",
+      "entranceCopy": "우사나의 시작과 끝을 함께하는 리셉션입니다.",
       "description": "체크인과 체크아웃이 이루어지는 리셉션 카운터입니다.",
       "story": [
         "체크인과 체크아웃이 이루어지는 리셉션 카운터, 그리고 카운터 왼쪽으로 시선을 돌리면 마당이 보이는 우사나의 첫 사우나 ‘멍때리는 방’이 이어집니다.",
@@ -623,7 +612,7 @@
       ],
       "host": {
         "characterId": "lemon",
-        "line": "오늘의 번호, 뽑아볼까요?"
+        "line": "어서 오세요!"
       },
       "coverImage": "/media/1f-reception/overview-720.webp",
       "photos": [
@@ -643,6 +632,15 @@
       "videos": [],
       "features": [],
       "discoverPoints": [
+        {
+          "id": "lucky",
+          "label": "라커 번호 추첨기",
+          "description": "카운터 위 둥근 추첨기를 드르륵 돌려 나오는 숫자 구슬로 오늘의 락커 번호가 정해집니다. (어떤 번호가 나올지 두근거리는 이 작은 추첨기는 추후 참가할 목욕마켓에서도 큰 활약을 할 예정이에요..!)",
+          "sourceMediaId": "1f-reception-overview",
+          "hotspotX": 52,
+          "hotspotY": 54,
+          "focusZoom": 2.4
+        },
         {
           "id": "counter",
           "label": "리셉션 카운터",
@@ -678,22 +676,6 @@
           "hotspotX": 90,
           "hotspotY": 54,
           "focusZoom": 2.2
-        }
-      ],
-      "experiencePoints": [
-        {
-          "id": "lucky",
-          "type": "lucky-draw",
-          "label": "추첨기 돌리기",
-          "description": "카운터 위 둥근 추첨기를 드르륵 돌려 나오는 숫자 구슬로 오늘의 락커 번호가 정해집니다. (어떤 번호가 나올지 두근거리는 이 작은 추첨기는 추후 참가할 목욕마켓에서도 큰 활약을 할 예정이에요..!)",
-          "sourceMediaId": "1f-reception-overview",
-          "hotspotX": 52,
-          "hotspotY": 54,
-          "focusZoom": 2.4,
-          "configuration": {
-            "min": 1,
-            "max": 30
-          }
         }
       ],
       "usageGuide": {
@@ -789,7 +771,6 @@
           "focusZoom": 2.2
         }
       ],
-      "experiencePoints": [],
       "usageGuide": {
         "title": "탈의실 이용 팁",
         "weekday": [
@@ -858,6 +839,15 @@
       "features": [],
       "discoverPoints": [
         {
+          "id": "fruit",
+          "label": "계절 과일탕",
+          "description": "따끈한 온수에 몸을 푹 담그고 창밖을 바라보며 얼어붙은 일상의 긴장을 사르르 녹여보세요. 11월 27일 오픈과 함께 소개된 첫 번째 겨울 테마예요. 은은한 향과 따뜻한 비타민 온기를 품은 향긋한 ‘귤탕’! (현재 운영 중인 테마는 우사나 공식 채널에서 확인해 주세요.)",
+          "sourceMediaId": "1f-shower-overview",
+          "hotspotX": 45,
+          "hotspotY": 56,
+          "focusZoom": 2.6
+        },
+        {
           "id": "showers",
           "label": "여섯 개의 개별 샤워 공간",
           "description": "탈의실 안쪽으로 들어서면 단정한 6개의 개별 샤워 공간이 마주합니다.",
@@ -874,23 +864,6 @@
           "hotspotX": 36,
           "hotspotY": 28,
           "focusZoom": 2.2
-        }
-      ],
-      "experiencePoints": [
-        {
-          "id": "fruit",
-          "type": "fruit-bath",
-          "label": "계절 과일탕 살펴보기",
-          "description": "따끈한 온수에 몸을 푹 담그고 창밖을 바라보며 얼어붙은 일상의 긴장을 사르르 녹여보세요.",
-          "sourceMediaId": "1f-shower-overview",
-          "hotspotX": 45,
-          "hotspotY": 56,
-          "focusZoom": 2.6,
-          "configuration": {
-            "theme": "귤탕",
-            "themeNote": "11월 27일 오픈과 함께 소개된 첫 번째 겨울 테마예요. 은은한 향과 따뜻한 비타민 온기를 품은 향긋한 ‘귤탕’!",
-            "caution": "현재 운영 중인 테마는 우사나 공식 채널에서 확인해 주세요."
-          }
         }
       ],
       "usageGuide": {
@@ -952,6 +925,24 @@
       "features": [],
       "discoverPoints": [
         {
+          "id": "window",
+          "label": "통창",
+          "description": "마당의 나무와 햇살을 통창으로 내다보며 하염없이 생각을 비워내 보세요. 원하는 만큼 머물다 가셔도 됩니다.",
+          "sourceMediaId": "1f-sauna-overview",
+          "hotspotX": 14,
+          "hotspotY": 66,
+          "focusZoom": 2
+        },
+        {
+          "id": "loyly",
+          "label": "사우나 스톤과 수동 뢰윌리",
+          "description": "달궈진 사우나 스톤 위로 물을 끼얹는 수동 뢰윌리로, 그날 내 몸 컨디션에 맞춰 원하는 습도를 조절해보세요.",
+          "sourceMediaId": "1f-sauna-overview",
+          "hotspotX": 36,
+          "hotspotY": 44,
+          "focusZoom": 2.6
+        },
+        {
           "id": "bench",
           "label": "목재 벤치",
           "description": "아무 생각 없이 가만히 앉아 땀을 흘리는 진정한 비움의 시간입니다.",
@@ -968,28 +959,6 @@
           "hotspotX": 55,
           "hotspotY": 56,
           "focusZoom": 2.2
-        }
-      ],
-      "experiencePoints": [
-        {
-          "id": "loyly",
-          "type": "loyly",
-          "label": "물 끼얹기",
-          "description": "달궈진 사우나 스톤 위로 물을 끼얹는 수동 뢰윌리로, 그날 내 몸 컨디션에 맞춰 원하는 습도를 조절해보세요.",
-          "sourceMediaId": "1f-sauna-overview",
-          "hotspotX": 36,
-          "hotspotY": 44,
-          "focusZoom": 2.6
-        },
-        {
-          "id": "window",
-          "type": "window-view",
-          "label": "통창 앞에서 멍때리기",
-          "description": "마당의 나무와 햇살을 통창으로 내다보며 하염없이 생각을 비워내 보세요. 원하는 만큼 머물다 가셔도 됩니다.",
-          "sourceMediaId": "1f-sauna-overview",
-          "hotspotX": 14,
-          "hotspotY": 66,
-          "focusZoom": 2
         }
       ],
       "usageGuide": {
@@ -1033,7 +1002,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "unverified"
+      "verificationStatus": "unverified",
+      "discoverPoints": []
     },
     {
       "id": "2f-big-sauna",
@@ -1048,7 +1018,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "2f-room-a",
@@ -1063,7 +1034,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "2f-room-b",
@@ -1078,7 +1050,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "2f-plunge",
@@ -1093,7 +1066,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "2f-terrace",
@@ -1108,7 +1082,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "2f-rest",
@@ -1123,7 +1098,8 @@
       "videos": [],
       "features": [],
       "connections": [],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "3f-lounge",
@@ -1149,7 +1125,8 @@
           "verificationStatus": "provisional"
         }
       ],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "3f-bar",
@@ -1170,7 +1147,8 @@
           "verificationStatus": "provisional"
         }
       ],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     },
     {
       "id": "3f-terrace",
@@ -1191,7 +1169,8 @@
           "verificationStatus": "provisional"
         }
       ],
-      "verificationStatus": "provisional"
+      "verificationStatus": "provisional",
+      "discoverPoints": []
     }
   ],
   "tours": [
@@ -1215,8 +1194,7 @@
         {
           "id": "s03",
           "spaceId": "1f-reception",
-          "title": "오늘의 번호를 뽑다",
-          "suggestedExperience": "lucky",
+          "title": "리셉션에 들르다",
           "transitionType": "walk"
         },
         {
@@ -1229,21 +1207,18 @@
           "id": "s05",
           "spaceId": "1f-shower",
           "title": "따뜻한 물을 만나다",
-          "suggestedExperience": "fruit",
           "transitionType": "door"
         },
         {
           "id": "s06",
           "spaceId": "1f-sauna",
           "title": "아무 생각 없이 앉아보다",
-          "suggestedExperience": "loyly",
           "transitionType": "walk"
         },
         {
           "id": "s07",
           "spaceId": "1f-deck",
           "title": "바깥 공기를 만나다",
-          "suggestedExperience": "rest",
           "transitionType": "walk",
           "entranceCopy": "멍때리는 방 앞 외기욕 테라스, 마당, 그리고 데크까지. 평일에는 모든 사우나를 마친 뒤 사우나복을 입고 마지막 코스로 즐기는 곳이에요."
         }

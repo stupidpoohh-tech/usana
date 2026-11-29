@@ -983,26 +983,7 @@ p {
   background: var(--warm);
 }
 
-.lucky-chip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  height: 32px;
-  padding: 7px 10px 0;
-  background: var(--yellow);
-  border: var(--stroke);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
 
-.lucky-chip b {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1;
-}
 
 .tv-main {
   flex: 1;
@@ -1194,20 +1175,8 @@ p {
   translate: 0 0;
 }
 
-.hs-experience {
-  height: 34px;
-  padding: 0 12px 0 10px;
-  border-radius: 999px;
-  background: var(--yellow);
-}
 
-.hs-experience:hover {
-  background: var(--white);
-}
 
-.is-active > .hs-experience {
-  background: var(--sky);
-}
 
 .hs-move {
   height: 34px;
@@ -1406,19 +1375,7 @@ p {
   background: var(--warm);
 }
 
-.chip-xp {
-  background: var(--yellow);
-}
 
-.chip-xp em {
-  margin-left: 2px;
-  padding: 2px 6px;
-  background: var(--ink);
-  color: var(--yellow);
-  border-radius: 999px;
-  font-style: normal;
-  font-size: 11px;
-}
 
 .chip-move {
   background: var(--red);
@@ -1461,9 +1418,6 @@ p {
   background: var(--white);
 }
 
-.tv-kind.experience {
-  background: var(--yellow);
-}
 
 .tv-point h2 {
   font-size: 24px;
@@ -1478,296 +1432,38 @@ p {
 }
 
 /* 체험 위젯 */
-.xp {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
 
-.xp-hint {
-  font-size: 13px;
-  color: var(--muted);
-}
 
-.xp-theme {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px;
-  background: var(--white);
-  border: var(--stroke);
-  border-radius: 10px;
-}
 
-.xp-theme-tag {
-  align-self: flex-start;
-  padding: 2px 8px;
-  background: #f39a2b;
-  border: var(--stroke);
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 800;
-}
 
-.xp-theme strong {
-  font-family: var(--hand);
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 1.1;
-}
 
-.xp-theme p {
-  font-size: 14px;
-}
 
-.xp-lucky {
-  display: grid;
-  grid-template-columns: 136px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-  align-self: stretch;
-  padding: 14px;
-  background: var(--white);
-  border: var(--stroke);
-  border-radius: 10px;
-}
 
-.lucky-machine {
-  position: relative;
-  width: 120px;
-  height: 138px;
-}
 
-.lucky-drum {
-  width: 120px;
-  height: 120px;
-}
 
-.lucky-drum polygon {
-  fill: var(--sky);
-  fill-opacity: 0.35;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
 
-.lucky-drum circle {
-  stroke: var(--ink);
-  stroke-width: 2.5;
-}
 
-.lucky-drum .b1 { fill: var(--red); }
-.lucky-drum .b2 { fill: var(--yellow); }
-.lucky-drum .b3 { fill: var(--mint); }
-.lucky-drum .b4 { fill: var(--pink); }
-.lucky-drum .b5 { fill: var(--white); }
 
-.lucky-stand {
-  position: absolute;
-  left: 26px;
-  right: 26px;
-  bottom: 0;
-  height: 20px;
-  background: #b46a3c;
-  border: var(--stroke);
-  border-radius: 4px 4px 0 0;
-}
 
-.lucky-ball {
-  position: absolute;
-  right: -12px;
-  bottom: 2px;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  padding-top: 2px;
-  background: var(--yellow);
-  border: var(--stroke);
-  border-radius: 50%;
-  font-family: var(--display);
-  font-size: 19px;
-  line-height: 1;
-}
 
-.lucky-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
 
-.lucky-result {
-  font-size: 15px;
-  font-weight: 700;
-}
 
-.lucky-result b {
-  display: block;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 46px;
-  line-height: 1;
-  color: var(--red);
-}
 
-.xp-note {
-  grid-column: 1 / -1;
-}
 
 /* 이미지 위 효과 */
-.fx {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
 
-.fx-drop {
-  position: absolute;
-  top: -8px;
-  opacity: 0;
-  animation: drop 0.55s ease-in both;
-  width: 7px;
-  height: 11px;
-  background: var(--sky);
-  border: 1.5px solid var(--ink);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-}
 
-.fx-steam {
-  position: absolute;
-  top: -64px;
-  width: 18px;
-  height: 46px;
-  fill: none;
-  stroke: var(--white);
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 1px rgba(31, 26, 23, 0.55));
-  opacity: 0;
-  animation: steam 2.6s ease-out both;
-}
 
-@keyframes drop {
-  0% {
-    opacity: 0;
-    translate: 0 -40px;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    translate: 0 0;
-  }
-}
 
-@keyframes steam {
-  0% {
-    opacity: 0;
-    translate: 0 0;
-    scale: 0.7;
-  }
-  30% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    translate: 0 -70px;
-    scale: 1.25;
-  }
-}
 
-.fx-ripple {
-  position: absolute;
-  left: -40px;
-  top: -14px;
-  width: 80px;
-  height: 28px;
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  border-radius: 50%;
-  animation: ripple 3.6s ease-out infinite;
-  opacity: 0;
-}
 
-@keyframes ripple {
-  0% {
-    opacity: 0.9;
-    scale: 0.3;
-  }
-  100% {
-    opacity: 0;
-    scale: 1.4;
-  }
-}
 
-.fx-mandarin {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  animation: bob 3.2s ease-in-out infinite;
-}
 
-.fx-mandarin circle {
-  fill: #f39a2b;
-  stroke: var(--ink);
-  stroke-width: 1.6;
-}
 
-.fx-mandarin .leaf {
-  fill: var(--cucumber);
-  stroke: var(--ink);
-  stroke-width: 1.2;
-}
 
-@keyframes bob {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -2px;
-  }
-}
 
-.fx-breeze svg {
-  position: absolute;
-  left: -40px;
-  width: 80px;
-  height: 16px;
-  fill: none;
-  stroke: var(--white);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 1px rgba(31, 26, 23, 0.5));
-  animation: breeze 3.3s ease-in-out infinite;
-  opacity: 0;
-}
 
-@keyframes breeze {
-  0% {
-    opacity: 0;
-    translate: -24px 0;
-  }
-  40% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    translate: 30px 0;
-  }
-}
 
-.fx-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 45%, rgba(31, 26, 23, 0.42) 100%);
-  animation: fade-in 1.2s ease forwards;
-}
 
 @keyframes fade-in {
   from {
@@ -2548,11 +2244,6 @@ p {
 
   /* SPACE */
   .hs-move,
-  .hs-experience {
-    height: 30px;
-    font-size: 12px;
-    padding: 0 10px 0 8px;
-  }
 
   .hs-discover {
     width: 28px;
@@ -2603,15 +2294,7 @@ p {
     display: none;
   }
 
-  .lucky-chip {
-    padding: 7px 8px 0;
-    font-size: 0;
-    gap: 0;
-  }
 
-  .lucky-chip b {
-    font-size: 15px;
-  }
 
   .tv-main {
     display: flex;
@@ -2668,19 +2351,8 @@ p {
     line-height: 1.6;
   }
 
-  .xp-lucky {
-    grid-template-columns: 104px minmax(0, 1fr);
-    padding: 10px;
-  }
 
-  .lucky-machine {
-    transform: scale(0.8);
-    transform-origin: 0 50%;
-  }
 
-  .lucky-result b {
-    font-size: 36px;
-  }
 
   .tour-resume {
     top: 52px;
@@ -2765,12 +2437,7 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-steam,
-  .fx-drop {
-    animation-name: fade-out-soft !important;
-  }
-
-  *:not(.fx-steam):not(.fx-drop),
+  *,
   *::before,
   *::after {
     animation: none !important;
@@ -2779,17 +2446,6 @@ p {
   }
 }
 
-@keyframes fade-out-soft {
-  0% {
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-  }
-}
 
 /* 작은 화면 (가로 360 이하 또는 세로가 짧은 경우) */
 @media (max-width: 360px) {
@@ -2941,15 +2597,7 @@ p {
   background: var(--soft);
 }
 
-.chip-xp {
-  background: #fbf4d6;
-  border-color: transparent;
-}
 
-.chip-xp em {
-  background: var(--yellow);
-  color: var(--ink);
-}
 
 .chip-move {
   background: var(--red);
@@ -2967,9 +2615,6 @@ p {
   font-weight: 600;
 }
 
-.tv-kind.experience {
-  background: #fbf4d6;
-}
 
 .tv-point h2 {
   font-size: 20px;
@@ -2980,16 +2625,6 @@ p {
   font-size: 14px;
   line-height: 1.7;
   color: #3a3430;
-}
-
-.xp-theme,
-.xp-lucky {
-  border: var(--hair);
-}
-
-.lucky-chip {
-  border: 0;
-  background: #fbf4d6;
 }
 
 /* 공간 화면 핫스팟: 작게, 얇게 */
@@ -3010,12 +2645,6 @@ p {
   inset: -9px;
 }
 
-.hs-experience {
-  height: 28px;
-  padding: 0 11px 0 9px;
-  font-size: 12px;
-  background: rgba(251, 244, 214, 0.96);
-}
 
 .hs-move {
   height: 28px;

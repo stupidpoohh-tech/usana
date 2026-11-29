@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpen, Box, Building2, Eye, EyeOff, Info, Map as MapIcon, Maximize2, Minus, Plus, RotateCcw, Sparkles, X } from 'lucide-react';
-import type { Connection, Content, ContentIndex, DiscoverPoint, ExperiencePoint, Space, Tour, TransitionType } from '../content';
-import { EXPERIENCE_LABEL, inferTransition, stepsOf, viewpointsOf } from '../content';
+import { ArrowLeft, ArrowRight, BookOpen, Box, Building2, Eye, EyeOff, Info, Map as MapIcon, Maximize2, Minus, Plus, RotateCcw, X } from 'lucide-react';
+import type { Connection, Content, ContentIndex, DiscoverPoint, Space, Tour, TransitionType } from '../content';
+import { inferTransition, stepsOf, viewpointsOf } from '../content';
 import { go } from '../router';
 import { preloadImages, useIsMobile } from '../hooks';
 import { setIntent, setSession, takeIntent, useSession, type Intent } from '../state';
@@ -11,7 +11,6 @@ import { JourneyBar } from './JourneyBar';
 import { Host } from './Host';
 import { Sheet } from './Sheet';
 import { MapView } from './MapSheet';
-import { ExperienceWidget } from './Experience';
 import { MoveIcon, SpaceViewer, type Leaving, type ViewerHandle } from './SpaceViewer';
 
 interface Props {
@@ -46,7 +45,7 @@ export function SpaceView(props: Props) {
   return <SpaceScreen key={spaceId} {...props} space={space} intent={intentRef.current.intent} />;
 }
 
-type Active = { kind: 'discover'; point: DiscoverPoint } | { kind: 'experience'; point: ExperiencePoint };
+type Active = { kind: 'discover'; point: DiscoverPoint };
 
 function SpaceScreen({ content, index, space, journey, intent }: Props & { space: Space; intent: Intent | null }) {
   const floor = index.floorById.get(space.floorId)!;
@@ -64,8 +63,6 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
   const viewpoint = viewpoints[vpIdx];
   const [active, setActive] = useState<Active | null>(null);
   const saved = useRef<ReturnType<ViewerHandle['save']> | null>(null);
-  const [loylyRun, setLoylyRun] = useState(0);
-  const [xpOn, setXpOn] = useState(false);
   const [sheet, setSheet] = useState<'story' | 'guide' | 'map' | null>(null);
   const [leaving, setLeaving] = useState<Leaving | null>(null);
   const [pendingFocus, setPendingFocus] = useState<Active | null>(null);
@@ -148,7 +145,7 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
     );
   };
 
-  /* ───────── 발견·체험 ───────── */
+  /* ───────── 발견 포인트 ───────── */
   const open = (a: Active) => {
     const vi = viewpoints.findIndex((v) => v.mediaId === a.point.sourceMediaId);
     if (vi >= 0 && vi !== vpIdx) {
@@ -158,7 +155,6 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
     }
     if (!active) saved.current = viewer.current?.save() ?? null;
     viewer.current?.focus(a.point.hotspotX, a.point.hotspotY, a.point.focusZoom ?? 2);
-    setXpOn(a.kind === 'experience' && a.point.type === 'fruit-bath');
     setActive(a);
   };
   useEffect(() => {
@@ -166,7 +162,6 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
     const t = window.setTimeout(() => {
       saved.current = viewer.current?.save() ?? null;
       viewer.current?.focus(pendingFocus.point.hotspotX, pendingFocus.point.hotspotY, pendingFocus.point.focusZoom ?? 2);
-      setXpOn(pendingFocus.kind === 'experience' && pendingFocus.point.type === 'fruit-bath');
       setActive(pendingFocus);
       setPendingFocus(null);
     }, 80);
@@ -177,18 +172,8 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
     if (saved.current) viewer.current?.restore(saved.current);
     saved.current = null;
     setActive(null);
-    setXpOn(false);
   };
 
-  const toggleXp = (on: boolean) => {
-    setXpOn(on);
-    if (on && active) viewer.current?.focus(active.point.hotspotX, active.point.hotspotY, (active.point.focusZoom ?? 2) * 1.25);
-  };
-
-  const fxOn =
-    active?.kind === 'experience' && xpOn && active.point.type !== 'loyly' && active.point.type !== 'lucky-draw'
-      ? { type: active.point.type, x: active.point.hotspotX, y: active.point.hotspotY }
-      : null;
 
   const moveChips = space.connections.map((c, i) => {
                           const key = c.targetSpaceId ?? `floor:${c.targetFloorId}`;
@@ -204,7 +189,6 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
                           );
                         });
   const discovers = space.discoverPoints ?? [];
-  const experiences = space.experiencePoints ?? [];
   const usage = space.usageGuide;
   const source = index.sourceById.get(space.sourceId ?? usage?.sourceId ?? '');
   const sourceLine = source ? `${source.label} · ${source.publishedDate?.replace(/-/g, '.')} 게시${source.verifiedDate ? ` · ${source.verifiedDate.replace(/-/g, '.')} 확인` : ''}` : undefined;
@@ -223,11 +207,6 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
           {space.subtitle && <small>{space.subtitle}</small>}
         </div>
         <div className="tv-actions">
-          {session.lucky !== undefined && (
-            <span className="lucky-chip" title="온라인 투어용 가상 번호">
-              오늘의 번호 <b>{pad(session.lucky)}</b>
-            </span>
-          )}
           {space.id === '1f-sauna' && (
             <a className="tv-btn" href="#/3d" title="3D 공간 실험">
               <Box size={16} /> <span>3D로 보기</span>
@@ -252,13 +231,10 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
             viewpoint={viewpoint}
             hotspotsVisible={!session.hotspotsHidden}
             activeId={active?.point.id}
-            loylyRun={loylyRun}
-            fxOn={fxOn}
             enterIntent={intent}
             leaving={leaving}
             wide={wide}
             onDiscover={(p) => open({ kind: 'discover', point: p })}
-            onExperience={(p) => open({ kind: 'experience', point: p })}
             onMove={(c) => travel(c)}
           />
 
@@ -273,7 +249,6 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
                   className={i === vpIdx ? 'is-on' : ''}
                   onClick={() => {
                     setActive(null);
-                    setXpOn(false);
                     setVpIdx(i);
                   }}
                 >
@@ -284,7 +259,7 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
           )}
 
           <div className="tv-tools" onPointerDown={(e) => e.stopPropagation()}>
-            {!modelMode && (discovers.length > 0 || experiences.length > 0 || space.connections.some((c) => c.sourceMediaId)) && (
+            {!modelMode && (discovers.length > 0 || space.connections.some((c) => c.sourceMediaId)) && (
               <button type="button" aria-label={session.hotspotsHidden ? '핫스팟 보기' : '핫스팟 숨기기'} aria-pressed={!session.hotspotsHidden} onClick={() => setSession({ hotspotsHidden: !session.hotspotsHidden })}>
                 {session.hotspotsHidden ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -320,12 +295,9 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
                 <button type="button" className="tv-back" onClick={close}>
                   <ArrowLeft size={15} /> 공간 전체 보기
                 </button>
-                <span className={`tv-kind ${active.kind}`}>{active.kind === 'experience' ? EXPERIENCE_LABEL[active.point.type] : '발견'}</span>
+                <span className="tv-kind">발견</span>
                 <h2>{active.point.label}</h2>
                 <p>{active.point.description}</p>
-                {active.kind === 'experience' && (
-                  <ExperienceWidget point={active.point} active={xpOn} setActive={toggleXp} onLoyly={() => setLoylyRun((r) => r + 1)} luckyNote={copy.luckyNote} />
-                )}
               </motion.div>
             ) : (
               <motion.div key="intro" className="tv-intro" initial={{ opacity: 0, y: intent?.kind === 'enter' ? 16 : 0 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, delay: intent?.kind === 'enter' ? 0.45 : 0 }}>
@@ -339,7 +311,7 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
 
                 {(space.story?.length || usage || !wide) && (
                   <div className="tv-row">
-                    {((space.story && space.story.length > 0) || (!wide && (discovers.length > 0 || experiences.length > 0))) && (
+                    {((space.story && space.story.length > 0) || (!wide && discovers.length > 0)) && (
                       <button type="button" className="chip-btn" onClick={() => setSheet('story')}>
                         <BookOpen size={15} /> {wide ? '이야기 더 보기' : '자세히 보기'}
                       </button>
@@ -353,16 +325,10 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
                   </div>
                 )}
 
-                {(experiences.length > 0 || discovers.length > 0) && (
+                {discovers.length > 0 && (
                   <div className="tv-group tv-explore">
                     <h3>둘러보기</h3>
                     <div className="tv-chips">
-                      {experiences.map((p) => (
-                        <button key={p.id} type="button" className={`chip chip-xp ${step?.suggestedExperience === p.id ? 'is-suggested' : ''}`} onClick={() => open({ kind: 'experience', point: p })}>
-                          <Sparkles size={14} /> {p.label}
-                          {step?.suggestedExperience === p.id && <em>추천</em>}
-                        </button>
-                      ))}
                       {discovers.map((p) => (
                         <button key={p.id} type="button" className="chip chip-discover" onClick={() => open({ kind: 'discover', point: p })}>
                           <Plus size={14} /> {p.label}
@@ -407,24 +373,8 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
           <Sheet key="story" title={space.name} onClose={() => setSheet(null)} wide={wide}>
             <div className="story">
               {space.story?.map((p, i) => <p key={i}>{p}</p>)}
-              {(experiences.length > 0 || discovers.length > 0) && (
+              {discovers.length > 0 && (
                 <ul className="story-points">
-                  {experiences.map((p) => (
-                    <li key={p.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSheet(null);
-                          open({ kind: 'experience', point: p });
-                        }}
-                      >
-                        <strong>
-                          <Sparkles size={13} /> {p.label}
-                        </strong>
-                        <span>{p.description}</span>
-                      </button>
-                    </li>
-                  ))}
                   {discovers.map((p) => (
                     <li key={p.id}>
                       <button
@@ -524,7 +474,7 @@ export function JourneyDone({ content, tour }: { content: Content; tour: Tour })
             <a className="btn-primary" href="#/b">
               건물 전체 보기 <ArrowRight size={16} />
             </a>
-            <a className="btn-ghost" href={`#/j/${tour.id}/0`} onClick={() => setSession({ lucky: undefined })}>
+            <a className="btn-ghost" href={`#/j/${tour.id}/0`}>
               <RotateCcw size={16} /> 처음부터 다시
             </a>
           </div>
