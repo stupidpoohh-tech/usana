@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "defaultFloorId": "1f",
+  "copy": {
+    "welcome": "오늘은 어디서 땀 흘려볼까요?",
+    "welcomeSub": "구석구석 둘러보세요. 번호를 누르면 그 자리로 들어갑니다.",
+    "spaceFallback": "여기는 어떤 곳일까요? 사진과 이야기가 곧 채워집니다.",
+    "mediaPending": "이 자리에 실제 사진이 걸릴 예정입니다.",
+    "tourCta": "사우나 한 바퀴",
+    "tourCtaSub": "처음이라면 순서대로 둘러보세요.",
+    "tourDone": "한 바퀴 다 돌았습니다. 잠깐 식혔다 갈까요?"
+  },
+  "floors": [
+    {
+      "id": "b1",
+      "label": "B1",
+      "name": "지하 1층",
+      "image": "/floors/b1.webp",
+      "imageSmall": "/floors/b1-720.webp",
+      "imageWidth": 1206,
+      "imageHeight": 664,
+      "description": "조금 어두운 아래층입니다.",
+      "spaceIds": [
+        "b1-sauna",
+        "b1-bath",
+        "b1-shower",
+        "b1-locker"
+      ]
+    },
+    {
+      "id": "1f",
+      "label": "1F",
+      "name": "1층",
+      "image": "/floors/1f.webp",
+      "imageSmall": "/floors/1f-720.webp",
+      "imageWidth": 1206,
+      "imageHeight": 676,
+      "description": "정원과 데크가 있는 층입니다.",
+      "spaceIds": [
+        "1f-sauna",
+        "1f-shower",
+        "1f-locker",
+        "1f-deck",
+        "1f-garden",
+        "1f-pool"
+      ]
+    },
+    {
+      "id": "2f",
+      "label": "2F",
+      "name": "2층",
+      "image": "/floors/2f.webp",
+      "imageSmall": "/floors/2f-720.webp",
+      "imageWidth": 1206,
+      "imageHeight": 664,
+      "description": "뜨거운 곳도, 차가운 곳도 있습니다.",
+      "spaceIds": [
+        "2f-big-sauna",
+        "2f-room-a",
+        "2f-room-b",
+        "2f-plunge",
+        "2f-terrace",
+        "2f-rest"
+      ]
+    },
+    {
+      "id": "3f",
+      "label": "3F",
+      "name": "3층",
+      "image": "/floors/3f.webp",
+      "imageSmall": "/floors/3f-720.webp",
+      "imageWidth": 1206,
+      "imageHeight": 680,
+      "description": "잠깐 식혔다 갈까요?",
+      "spaceIds": [
+        "3f-lounge",
+        "3f-bar",
+        "3f-terrace"
+      ]
+    }
+  ],
+  "spaces": [
+    {
+      "id": "b1-sauna",
+      "floorId": "b1",
+      "name": "목재 사우나 공간",
+      "category": "sauna",
+      "description": "",
+      "hotspotX": 50.2,
+      "hotspotY": 10.5,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "b1-bath",
+      "floorId": "b1",
+      "name": "욕조 형태의 공간",
+      "category": "water",
+      "description": "",
+      "hotspotX": 57.5,
+      "hotspotY": 24.5,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "b1-shower",
+      "floorId": "b1",
+      "name": "샤워 공간",
+      "category": "shower",
+      "description": "",
+      "hotspotX": 58.5,
+      "hotspotY": 74,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "b1-locker",
+      "floorId": "b1",
+      "name": "라커 공간",
+      "category": "locker",
+      "description": "",
+      "hotspotX": 77.5,
+      "hotspotY": 55,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "1f-sauna",
+      "floorId": "1f",
+      "name": "목재 사우나 공간",
+      "category": "sauna",
+      "description": "",
+      "hotspotX": 44,
+      "hotspotY": 26,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "1f-shower",
+      "floorId": "1f",
+      "name": "샤워 공간",
+      "category": "shower",
+      "description": "",
+      "hotspotX": 79.5,
+      "hotspotY": 36,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "1f-locker",
+      "floorId": "1f",
+      "name": "라커 공간",
+      "category": "locker",
+      "description": "",
+      "hotspotX": 91,
+      "hotspotY": 31,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "1f-deck",
+      "floorId": "1f",
+      "name": "야외 데크",
+      "category": "outdoor",
+      "description": "",
+      "hotspotX": 19,
+      "hotspotY": 60,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": [
+        {
+          "targetSpaceId": "1f-pool",
+          "label": "수공간 쪽으로",
+          "provisional": true
+        },
+        {
+          "targetSpaceId": "1f-garden",
+          "label": "계단 아래 정원으로",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "id": "1f-garden",
+      "floorId": "1f",
+      "name": "정원",
+      "category": "outdoor",
+      "description": "",
+      "hotspotX": 52,
+      "hotspotY": 82,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": [
+        {
+          "targetSpaceId": "1f-deck",
+          "label": "계단 위 데크로",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "id": "1f-pool",
+      "floorId": "1f",
+      "name": "야외 수공간",
+      "category": "water",
+      "description": "",
+      "hotspotX": 36.5,
+      "hotspotY": 35.5,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": [
+        {
+          "targetSpaceId": "1f-deck",
+          "label": "데크로",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "id": "2f-big-sauna",
+      "floorId": "2f",
+      "name": "대형 목재 사우나",
+      "category": "sauna",
+      "description": "",
+      "hotspotX": 39.5,
+      "hotspotY": 16,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "2f-room-a",
+      "floorId": "2f",
+      "name": "개별 사우나 공간 A",
+      "category": "sauna",
+      "description": "",
+      "hotspotX": 56,
+      "hotspotY": 41,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "2f-room-b",
+      "floorId": "2f",
+      "name": "개별 사우나 공간 B",
+      "category": "sauna",
+      "description": "",
+      "hotspotX": 65.5,
+      "hotspotY": 54,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "2f-plunge",
+      "floorId": "2f",
+      "name": "수공간",
+      "category": "water",
+      "description": "",
+      "hotspotX": 54,
+      "hotspotY": 64,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "2f-terrace",
+      "floorId": "2f",
+      "name": "테라스",
+      "category": "outdoor",
+      "description": "",
+      "hotspotX": 28.5,
+      "hotspotY": 33,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "2f-rest",
+      "floorId": "2f",
+      "name": "기타 휴식 공간",
+      "category": "rest",
+      "description": "",
+      "hotspotX": 78,
+      "hotspotY": 37,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": []
+    },
+    {
+      "id": "3f-lounge",
+      "floorId": "3f",
+      "name": "라운지",
+      "category": "rest",
+      "description": "",
+      "hotspotX": 50,
+      "hotspotY": 31,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": [
+        {
+          "targetSpaceId": "3f-bar",
+          "label": "바 쪽으로",
+          "provisional": true
+        },
+        {
+          "targetSpaceId": "3f-terrace",
+          "label": "난간 쪽으로",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "id": "3f-bar",
+      "floorId": "3f",
+      "name": "음료 바 형태의 공간",
+      "category": "rest",
+      "description": "",
+      "hotspotX": 60.5,
+      "hotspotY": 40,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": [
+        {
+          "targetSpaceId": "3f-lounge",
+          "label": "라운지로",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "id": "3f-terrace",
+      "floorId": "3f",
+      "name": "테라스",
+      "category": "outdoor",
+      "description": "",
+      "hotspotX": 47,
+      "hotspotY": 53,
+      "coverImage": "",
+      "photos": [],
+      "videos": [],
+      "features": [],
+      "connections": [
+        {
+          "targetSpaceId": "3f-lounge",
+          "label": "라운지로",
+          "provisional": true
+        }
+      ]
+    }
+  ],
+  "tours": [
+    {
+      "id": "basic",
+      "title": "사우나 한 바퀴",
+      "description": "처음 오셨다면 이 순서로 둘러보세요. 순서는 실제 이용 동선이 확정되면 바뀔 수 있습니다.",
+      "spaceIds": [
+        "1f-locker",
+        "1f-shower",
+        "1f-sauna",
+        "b1-sauna",
+        "b1-bath",
+        "1f-pool",
+        "1f-deck",
+        "1f-garden",
+        "2f-big-sauna",
+        "2f-room-a",
+        "2f-plunge",
+        "2f-terrace",
+        "3f-lounge",
+        "3f-bar"
+      ],
+      "stepNotes": {}
+    }
+  ]
+}
