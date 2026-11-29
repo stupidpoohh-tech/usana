@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo } from 'react';
 import { MotionConfig } from 'motion/react';
-import { loadContent, makeIndex } from './content';
+import { loadContent, makeIndex, stepsOf } from './content';
 import { useRoute } from './router';
 import { Building } from './components/Building';
 import { JourneyDone, SpaceView } from './components/SpaceView';
@@ -30,8 +30,11 @@ export default function App() {
     case 'journey': {
       const tour = content.tours.find((t) => t.id === route.tourId) ?? content.tours[0];
       if (!tour) view = <Building content={content} index={index} />;
-      else if (route.step >= tour.spaceIds.length) view = <JourneyDone content={content} tour={tour} />;
-      else view = <SpaceView content={content} index={index} spaceId={tour.spaceIds[route.step]} journey={{ tour, step: route.step }} />;
+      else {
+        const steps = stepsOf(tour);
+        if (route.step >= steps.length) view = <JourneyDone content={content} tour={tour} />;
+        else view = <SpaceView content={content} index={index} spaceId={steps[route.step].spaceId} journey={{ tour, step: route.step }} />;
+      }
       break;
     }
     default:

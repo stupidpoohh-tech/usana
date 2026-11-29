@@ -5,8 +5,6 @@
     "brandTitle": "우사나 한 바퀴",
     "welcome": "오늘은 어디서 땀 흘려볼까요?",
     "welcomeSub": "궁금한 곳을 콕 눌러보세요.",
-    "spaceFallback": "여기는 어떤 곳일까요? 사진과 이야기가 곧 채워집니다.",
-    "mediaPending": "이 자리에 실제 사진이 걸릴 예정입니다.",
     "tourCta": "우사나 한 바퀴",
     "tourCtaSub": "처음이라면 순서대로 둘러보세요.",
     "journeyUp": "이번엔 위층으로!",
@@ -20,7 +18,12 @@
     "instagram": "usana_sauna",
     "loading": "데우는 중…",
     "notFound": "이 공간은 아직 지도에 없습니다.",
-    "imageError": "이미지를 불러오지 못했습니다."
+    "imageError": "이미지를 불러오지 못했습니다.",
+    "nextFloor": "2층 이야기는 공식 소개가 올라오면 이어집니다.",
+    "modelView": "건축 모형에서 가까이 들여다본 모습입니다.",
+    "guideNote": "공식 소개글 기준이며, 운영 정보는 바뀔 수 있어요. 온라인에서는 평일·주말과 관계없이 모든 공간을 둘러볼 수 있습니다.",
+    "tourOff": "가이드 투어에서 잠시 벗어났어요.",
+    "luckyNote": "온라인 투어용 가상 번호예요. 실제 라커 배정이나 예약과는 연결되지 않습니다."
   },
   "characters": [
     {
@@ -81,13 +84,15 @@
       "imageSmall": "/floors/1f-720.webp",
       "imageWidth": 1206,
       "imageHeight": 676,
-      "description": "정원과 데크가 있는 층입니다.",
+      "description": "마당부터 로비, 탈의실, 온탕, 멍때리는 방까지.",
       "spaceIds": [
-        "1f-sauna",
-        "1f-shower",
-        "1f-locker",
-        "1f-deck",
         "1f-garden",
+        "1f-deck",
+        "1f-lobby",
+        "1f-reception",
+        "1f-locker",
+        "1f-shower",
+        "1f-sauna",
         "1f-pool"
       ],
       "hostId": "tomato"
@@ -141,7 +146,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "b1-bath",
@@ -155,7 +161,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "b1-shower",
@@ -169,7 +176,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "b1-locker",
@@ -183,92 +191,832 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
-    },
-    {
-      "id": "1f-sauna",
-      "floorId": "1f",
-      "name": "목재 사우나 공간",
-      "category": "sauna",
-      "description": "",
-      "hotspotX": 44,
-      "hotspotY": 26,
-      "coverImage": "",
-      "photos": [],
-      "videos": [],
-      "features": [],
-      "connections": []
-    },
-    {
-      "id": "1f-shower",
-      "floorId": "1f",
-      "name": "샤워 공간",
-      "category": "shower",
-      "description": "",
-      "hotspotX": 79.5,
-      "hotspotY": 36,
-      "coverImage": "",
-      "photos": [],
-      "videos": [],
-      "features": [],
-      "connections": []
-    },
-    {
-      "id": "1f-locker",
-      "floorId": "1f",
-      "name": "라커 공간",
-      "category": "locker",
-      "description": "",
-      "hotspotX": 91,
-      "hotspotY": 31,
-      "coverImage": "",
-      "photos": [],
-      "videos": [],
-      "features": [],
-      "connections": []
-    },
-    {
-      "id": "1f-deck",
-      "floorId": "1f",
-      "name": "야외 데크",
-      "category": "outdoor",
-      "description": "",
-      "hotspotX": 19,
-      "hotspotY": 60,
-      "coverImage": "",
-      "photos": [],
-      "videos": [],
-      "features": [],
-      "connections": [
-        {
-          "targetSpaceId": "1f-pool",
-          "label": "수공간 쪽으로",
-          "provisional": true
-        },
-        {
-          "targetSpaceId": "1f-garden",
-          "label": "계단 아래 정원으로",
-          "provisional": true
-        }
-      ]
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "1f-garden",
       "floorId": "1f",
-      "name": "정원",
+      "name": "외부 마당 & 외기욕 공간",
       "category": "outdoor",
-      "description": "",
       "hotspotX": 52,
-      "hotspotY": 82,
-      "coverImage": "",
-      "photos": [],
+      "hotspotY": 80,
+      "entranceCopy": "대문을 열고 들어서면 가장 먼저 마주하는 곳. 서교동 골목의 소음이 잦아들고 초록 나무와 바람이 반겨줍니다.",
+      "description": "우사나의 평화로운 첫 번째 쉼터입니다.",
+      "story": [
+        "대문을 열고 들어서면 가장 먼저 마주하는 곳, 서교동 골목의 소음이 잦아들고 초록 나무와 바람이 반겨주는 우사나의 평화로운 첫 번째 쉼터입니다.",
+        "사우나에서 뜨겁게 땀을 쏟아낸 뒤 바깥공기를 맞으며 온몸의 열기를 식히는 가장 중요한 시간, 바로 ‘외기욕’.",
+        "물기에 강하고 자유롭게 젖혀지는 릴랙스 체어에 몸을 맡기면 복잡한 생각들이 맑게 흩어집니다."
+      ],
+      "host": {
+        "characterId": "tomato",
+        "line": "어서 오세요!"
+      },
+      "coverImage": "/media/1f-garden/overview-720.webp",
+      "photos": [
+        {
+          "id": "1f-garden-overview",
+          "type": "image",
+          "src": "/media/1f-garden/overview.webp",
+          "srcSet": "/media/1f-garden/overview-720.webp 720w, /media/1f-garden/overview.webp 1054w",
+          "width": 1054,
+          "height": 676,
+          "alt": "나무와 데크가 함께 보이는 우사나 마당 렌더링",
+          "viewpoint": {
+            "label": "마당 전체"
+          }
+        },
+        {
+          "id": "1f-garden-facade",
+          "type": "image",
+          "src": "/media/1f-garden/facade.webp",
+          "srcSet": "/media/1f-garden/facade-720.webp 720w, /media/1f-garden/facade.webp 1206w",
+          "width": 1206,
+          "height": 1332,
+          "alt": "마당에서 본 우사나 건물 정면 렌더링",
+          "viewpoint": {
+            "label": "건물 정면"
+          }
+        },
+        {
+          "id": "1f-garden-stairs",
+          "type": "image",
+          "src": "/media/1f-garden/stairs.webp",
+          "srcSet": "/media/1f-garden/stairs-720.webp 720w, /media/1f-garden/stairs.webp 1206w",
+          "width": 1206,
+          "height": 1362,
+          "alt": "나무 사이로 건물 계단이 보이는 마당 렌더링",
+          "viewpoint": {
+            "label": "나무 사이"
+          }
+        },
+        {
+          "id": "1f-garden-loungers",
+          "type": "image",
+          "src": "/media/1f-garden/loungers.webp",
+          "srcSet": "/media/1f-garden/loungers-720.webp 720w, /media/1f-garden/loungers.webp 1206w",
+          "width": 1206,
+          "height": 1339,
+          "alt": "잔디 위 선베드에 누운 토마토 캐릭터",
+          "viewpoint": {
+            "label": "잔디 선베드"
+          }
+        }
+      ],
       "videos": [],
       "features": [],
+      "viewpoints": [
+        {
+          "id": "overview",
+          "label": "마당 전체",
+          "mediaId": "1f-garden-overview"
+        },
+        {
+          "id": "facade",
+          "label": "건물 정면",
+          "mediaId": "1f-garden-facade"
+        },
+        {
+          "id": "trees",
+          "label": "나무 사이",
+          "mediaId": "1f-garden-stairs"
+        },
+        {
+          "id": "loungers",
+          "label": "잔디 선베드",
+          "mediaId": "1f-garden-loungers"
+        }
+      ],
+      "discoverPoints": [
+        {
+          "id": "trees",
+          "label": "마당의 나무와 조경",
+          "description": "서교동 골목의 소음이 잦아들고 초록 나무와 바람이 반겨주는 곳입니다.",
+          "sourceMediaId": "1f-garden-overview",
+          "hotspotX": 74,
+          "hotspotY": 20,
+          "focusZoom": 2
+        },
+        {
+          "id": "outdoor",
+          "label": "외기욕 공간",
+          "description": "사우나에서 뜨겁게 땀을 쏟아낸 뒤 바깥공기를 맞으며 온몸의 열기를 식히는 가장 중요한 시간, 바로 ‘외기욕’.",
+          "sourceMediaId": "1f-garden-overview",
+          "hotspotX": 56,
+          "hotspotY": 44,
+          "focusZoom": 2.2
+        },
+        {
+          "id": "door",
+          "label": "현관 방향",
+          "description": "현관문을 열면 우사나의 다정한 첫 얼굴, 로비 라운지가 이어집니다.",
+          "sourceMediaId": "1f-garden-facade",
+          "hotspotX": 59,
+          "hotspotY": 52,
+          "focusZoom": 2
+        },
+        {
+          "id": "loungers",
+          "label": "릴랙스 체어",
+          "description": "물기에 강하고 자유롭게 젖혀지는 릴랙스 체어에 몸을 맡기면 복잡한 생각들이 맑게 흩어집니다.",
+          "sourceMediaId": "1f-garden-loungers",
+          "hotspotX": 40,
+          "hotspotY": 62,
+          "focusZoom": 1.8
+        }
+      ],
+      "experiencePoints": [],
+      "usageGuide": {
+        "title": "외기욕 데크 이용 팁",
+        "weekday": [
+          "조경으로 가려두었지만 길가 시선이 닿을 수 있어, 마당에서는 아쉽지만 ‘자연인’ 금지!",
+          "모든 사우나를 마친 뒤 사우나복을 곱게 입고 나오는 마지막 마무리 코스로만 즐겨주세요.",
+          "(맨몸 외기욕이 아쉬울 분들을 위해 2층 메인 내기욕 공간 천장을 뚫어두었으니 안심하세요..ㅎㅎ)"
+        ],
+        "weekend": [
+          "제공된 사우나복을 입고 사우나와 냉탕, 그리고 마당 데크를 자유롭게 오갈 수 있습니다.",
+          "소중한 사람과 나란히 누워 계절의 공기를 누려보세요."
+        ],
+        "sourceId": "ig-1f-2026-10-30"
+      },
+      "sourceId": "ig-1f-2026-10-30",
+      "verificationStatus": "official",
       "connections": [
         {
-          "targetSpaceId": "1f-deck",
           "label": "계단 위 데크로",
-          "provisional": true
+          "transitionType": "walk",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-deck",
+          "sourceMediaId": "1f-garden-overview",
+          "hotspotX": 33,
+          "hotspotY": 70
+        },
+        {
+          "label": "현관으로 들어가기",
+          "transitionType": "door",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-lobby",
+          "sourceMediaId": "1f-garden-overview",
+          "hotspotX": 43,
+          "hotspotY": 28
+        },
+        {
+          "label": "현관문 열기",
+          "transitionType": "door",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-lobby",
+          "sourceMediaId": "1f-garden-facade",
+          "hotspotX": 59,
+          "hotspotY": 62
+        }
+      ]
+    },
+    {
+      "id": "1f-deck",
+      "floorId": "1f",
+      "name": "프라이빗 외기욕 데크",
+      "category": "outdoor",
+      "hotspotX": 19,
+      "hotspotY": 60,
+      "entranceCopy": "마당 계단을 올라서면 펼쳐지는 나무 데크. 사우나 후 가장 깊은 멍을 때리는 외기욕 명당입니다.",
+      "description": "사우나 후 가장 깊은 멍을 때리는 외기욕 명당입니다.",
+      "story": [
+        "마당 계단을 올라서면 펼쳐지는 나무 데크, 사우나 후 가장 깊은 멍을 때리는 외기욕 명당입니다.",
+        "몸을 편안히 받쳐주는 아웃도어 체어에 기대어, 풀숲 너머 불어오는 서교동의 바람을 맞아보세요.",
+        "차올랐던 열기가 땀방울과 함께 천천히 식어가며 몸과 마음이 한 겹 가벼워지는 감각을 만납니다."
+      ],
+      "host": {
+        "characterId": "banana",
+        "line": "여기서 조금 쉬어가도 좋겠습니다."
+      },
+      "coverImage": "/media/1f-deck/overview-720.webp",
+      "photos": [
+        {
+          "id": "1f-deck-overview",
+          "type": "image",
+          "src": "/media/1f-deck/overview.webp",
+          "srcSet": "/media/1f-deck/overview-720.webp 720w, /media/1f-deck/overview.webp 1054w",
+          "width": 1054,
+          "height": 676,
+          "alt": "릴랙스 체어가 놓인 목재 데크에서 사람들이 쉬는 렌더링",
+          "viewpoint": {
+            "label": "데크 전체"
+          }
+        }
+      ],
+      "videos": [],
+      "features": [],
+      "discoverPoints": [
+        {
+          "id": "chairs",
+          "label": "릴랙스 체어",
+          "description": "몸을 편안히 받쳐주는 아웃도어 체어에 기대어 보세요.",
+          "sourceMediaId": "1f-deck-overview",
+          "hotspotX": 57,
+          "hotspotY": 40,
+          "focusZoom": 2.2
+        },
+        {
+          "id": "deck",
+          "label": "목재 데크",
+          "description": "마당 계단을 올라서면 펼쳐지는 나무 데크입니다.",
+          "sourceMediaId": "1f-deck-overview",
+          "hotspotX": 67,
+          "hotspotY": 68,
+          "focusZoom": 2
+        },
+        {
+          "id": "view",
+          "label": "바깥 풍경",
+          "description": "풀숲 너머 불어오는 서교동의 바람을 맞아보세요.",
+          "sourceMediaId": "1f-deck-overview",
+          "hotspotX": 37,
+          "hotspotY": 28,
+          "focusZoom": 2
+        }
+      ],
+      "experiencePoints": [
+        {
+          "id": "rest",
+          "type": "outdoor-rest",
+          "label": "의자에 앉아보기",
+          "description": "차올랐던 열기가 땀방울과 함께 천천히 식어가며 몸과 마음이 한 겹 가벼워지는 감각을 만납니다.",
+          "sourceMediaId": "1f-deck-overview",
+          "hotspotX": 50,
+          "hotspotY": 56,
+          "focusZoom": 2.6
+        }
+      ],
+      "usageGuide": {
+        "title": "외기욕 데크 이용 팁",
+        "weekday": [
+          "조경으로 가려두었지만 길가 시선이 닿을 수 있어, 마당에서는 아쉽지만 ‘자연인’ 금지!",
+          "모든 사우나를 마친 뒤 사우나복을 곱게 입고 나오는 마지막 마무리 코스로만 즐겨주세요.",
+          "(맨몸 외기욕이 아쉬울 분들을 위해 2층 메인 내기욕 공간 천장을 뚫어두었으니 안심하세요..ㅎㅎ)"
+        ],
+        "weekend": [
+          "제공된 사우나복을 입고 사우나와 냉탕, 그리고 마당 데크를 자유롭게 오갈 수 있습니다.",
+          "소중한 사람과 나란히 누워 계절의 공기를 누려보세요."
+        ],
+        "sourceId": "ig-1f-2026-10-30"
+      },
+      "sourceId": "ig-1f-2026-10-30",
+      "verificationStatus": "official",
+      "connections": [
+        {
+          "label": "계단 아래 마당으로",
+          "transitionType": "walk",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-garden",
+          "sourceMediaId": "1f-deck-overview",
+          "hotspotX": 84,
+          "hotspotY": 82
+        }
+      ]
+    },
+    {
+      "id": "1f-lobby",
+      "floorId": "1f",
+      "name": "우사나의 첫 얼굴 & 로비 라운지",
+      "category": "rest",
+      "hotspotX": 84,
+      "hotspotY": 24,
+      "entranceCopy": "현관문을 열면 마주하는 우사나의 다정한 첫 얼굴. 신발을 벗는 순간부터 진짜 ‘무방비한 쉼’이 시작됩니다.",
+      "description": "신발을 벗는 순간부터 진짜 ‘무방비한 쉼’이 시작됩니다.",
+      "story": [
+        "현관문을 열면 마주하는 우사나의 다정한 첫 얼굴. 신발을 벗는 순간부터 진짜 ‘무방비한 쉼’이 시작됩니다.",
+        "마당을 포함한 전 공간을 맨발로 거닐며 나무와 돌, 자연의 질감을 발바닥 끝으로 느껴보세요.",
+        "신발장 맞은편 편안한 소파에서 체크인을 기다리고, 왼쪽으로는 리셉션과 우사나의 첫 번째 사우나 공간인 ‘멍때리는 방’(파노라마 사우나)이 펼쳐집니다.",
+        "오른쪽 녹색 문 너머 탈의실과 샤워실, 온탕을 지나 중앙 테이블엔 사우나 후 염분을 채워줄 토마토 캔디와 시원한 미니 오이 꼬챙이를 품은 우사나 간식 가게, 그리고 우사나와 마음을 나눈 상생 브랜드들의 다정한 제품들이 수줍게 자리 잡고 있습니다. (어떤 다정한 브랜드들과 함께할지는 추후에 공개할게요..!)",
+        "세월을 품은 나무 계단을 따라 오르면 메인 2층으로 이어집니다."
+      ],
+      "coverImage": "/media/1f-lobby/overview-720.webp",
+      "photos": [
+        {
+          "id": "1f-lobby-overview",
+          "type": "image",
+          "src": "/media/1f-lobby/overview.webp",
+          "srcSet": "/media/1f-lobby/overview-720.webp 720w, /media/1f-lobby/overview.webp 1054w",
+          "width": 1054,
+          "height": 676,
+          "alt": "나무 계단, 녹색 문, 신발장이 보이는 로비 렌더링",
+          "viewpoint": {
+            "label": "로비 전체"
+          }
+        }
+      ],
+      "videos": [],
+      "features": [],
+      "discoverPoints": [
+        {
+          "id": "shoes",
+          "label": "신발장",
+          "description": "입구에서 신발을 벗고 가벼운 발걸음으로 체크인! 신발을 벗는 순간부터 진짜 ‘무방비한 쉼’이 시작됩니다.",
+          "sourceMediaId": "1f-lobby-overview",
+          "hotspotX": 83,
+          "hotspotY": 52,
+          "focusZoom": 2
+        },
+        {
+          "id": "sofa",
+          "label": "체크인을 기다리는 소파",
+          "description": "신발장 맞은편 편안한 소파에서 체크인을 기다립니다.",
+          "sourceMediaId": "1f-lobby-overview",
+          "hotspotX": 51,
+          "hotspotY": 79,
+          "focusZoom": 2.2
+        },
+        {
+          "id": "green-door",
+          "label": "녹색 문",
+          "description": "오른쪽 녹색 문 너머로 탈의실과 샤워실, 온탕이 이어집니다.",
+          "sourceMediaId": "1f-lobby-overview",
+          "hotspotX": 59,
+          "hotspotY": 33,
+          "focusZoom": 2.2
+        },
+        {
+          "id": "table",
+          "label": "중앙 테이블과 간식 가게",
+          "description": "사우나 후 염분을 채워줄 토마토 캔디와 시원한 미니 오이 꼬챙이를 품은 우사나 간식 가게, 그리고 상생 브랜드들의 다정한 제품들이 자리 잡고 있습니다.",
+          "sourceMediaId": "1f-lobby-overview",
+          "hotspotX": 40,
+          "hotspotY": 44,
+          "focusZoom": 2.2
+        },
+        {
+          "id": "stairs",
+          "label": "나무 계단",
+          "description": "세월을 품은 나무 계단을 따라 오르면 메인 2층으로 이어집니다.",
+          "sourceMediaId": "1f-lobby-overview",
+          "hotspotX": 34,
+          "hotspotY": 20,
+          "focusZoom": 2
+        }
+      ],
+      "experiencePoints": [],
+      "usageGuide": {
+        "title": "1층 로비 이용 팁",
+        "weekday": [
+          "입구에서 신발을 벗고 가벼운 발걸음으로 체크인!",
+          "녹색 문 안쪽 탈의실로 들어가 일상의 짐과 옷을 전부 벗어두고 나만의 깊은 몰입 속으로 들어갑니다."
+        ],
+        "sourceId": "ig-1f-2026-10-30"
+      },
+      "sourceId": "ig-1f-2026-10-30",
+      "verificationStatus": "official",
+      "connections": [
+        {
+          "label": "녹색 문 너머로",
+          "transitionType": "door",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-locker",
+          "sourceMediaId": "1f-lobby-overview",
+          "hotspotX": 60,
+          "hotspotY": 40
+        },
+        {
+          "label": "왼쪽 리셉션으로",
+          "transitionType": "walk",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-reception",
+          "sourceMediaId": "1f-lobby-overview",
+          "hotspotX": 11,
+          "hotspotY": 48
+        },
+        {
+          "label": "왼쪽 멍때리는 방으로",
+          "transitionType": "walk",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-sauna"
+        },
+        {
+          "label": "나무 계단으로 2층에",
+          "transitionType": "stairs-up",
+          "verificationStatus": "official",
+          "targetFloorId": "2f",
+          "sourceMediaId": "1f-lobby-overview",
+          "hotspotX": 17,
+          "hotspotY": 12
+        },
+        {
+          "label": "현관 밖 마당으로",
+          "transitionType": "door",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-garden"
+        }
+      ]
+    },
+    {
+      "id": "1f-reception",
+      "floorId": "1f",
+      "name": "리셉션 & 우사나 상점",
+      "category": "rest",
+      "hotspotX": 56,
+      "hotspotY": 21,
+      "entranceCopy": "우사나의 시작과 끝을 함께하는 리셉션. 오늘의 행운 번호를 뽑아볼까요?",
+      "description": "체크인과 체크아웃이 이루어지는 리셉션 카운터입니다.",
+      "story": [
+        "체크인과 체크아웃이 이루어지는 리셉션 카운터, 그리고 카운터 왼쪽으로 시선을 돌리면 마당이 보이는 우사나의 첫 사우나 ‘멍때리는 방’이 이어집니다.",
+        "카운터 뒤편엔 오랜 시간 이 집의 온기를 품어온 붉은 벽돌 굴뚝이 묵직하고 다정하게 서 있고,",
+        "그 곁 선반장엔 우사나의 취향이 담긴 PB 상품과 사우나 문화를 진심으로 사랑하는 멋진 브랜드들의 사우나 관련 다정한 제품들이 정갈하게 채워질 예정입니다."
+      ],
+      "host": {
+        "characterId": "lemon",
+        "line": "오늘의 번호, 뽑아볼까요?"
+      },
+      "coverImage": "/media/1f-reception/overview-720.webp",
+      "photos": [
+        {
+          "id": "1f-reception-overview",
+          "type": "image",
+          "src": "/media/1f-reception/overview.webp",
+          "srcSet": "/media/1f-reception/overview-720.webp 720w, /media/1f-reception/overview.webp 1054w",
+          "width": 1054,
+          "height": 676,
+          "alt": "붉은 벽돌 굴뚝과 리셉션 카운터, 상품 선반이 보이는 렌더링",
+          "viewpoint": {
+            "label": "리셉션 전체"
+          }
+        }
+      ],
+      "videos": [],
+      "features": [],
+      "discoverPoints": [
+        {
+          "id": "counter",
+          "label": "리셉션 카운터",
+          "description": "체크인과 체크아웃이 이루어지는 곳입니다.",
+          "sourceMediaId": "1f-reception-overview",
+          "hotspotX": 45,
+          "hotspotY": 74,
+          "focusZoom": 2
+        },
+        {
+          "id": "chimney",
+          "label": "붉은 벽돌 굴뚝",
+          "description": "카운터 뒤편엔 오랜 시간 이 집의 온기를 품어온 붉은 벽돌 굴뚝이 묵직하고 다정하게 서 있습니다.",
+          "sourceMediaId": "1f-reception-overview",
+          "hotspotX": 20,
+          "hotspotY": 32,
+          "focusZoom": 2
+        },
+        {
+          "id": "pb",
+          "label": "우사나 PB 상품",
+          "description": "선반장엔 우사나의 취향이 담긴 PB 상품이 채워질 예정입니다.",
+          "sourceMediaId": "1f-reception-overview",
+          "hotspotX": 84,
+          "hotspotY": 28,
+          "focusZoom": 2.2
+        },
+        {
+          "id": "goods",
+          "label": "사우나 관련 제품 선반",
+          "description": "사우나 문화를 진심으로 사랑하는 멋진 브랜드들의 사우나 관련 다정한 제품들이 정갈하게 채워질 예정입니다.",
+          "sourceMediaId": "1f-reception-overview",
+          "hotspotX": 90,
+          "hotspotY": 54,
+          "focusZoom": 2.2
+        }
+      ],
+      "experiencePoints": [
+        {
+          "id": "lucky",
+          "type": "lucky-draw",
+          "label": "추첨기 돌리기",
+          "description": "카운터 위 둥근 추첨기를 드르륵 돌려 나오는 숫자 구슬로 오늘의 락커 번호가 정해집니다. (어떤 번호가 나올지 두근거리는 이 작은 추첨기는 추후 참가할 목욕마켓에서도 큰 활약을 할 예정이에요..!)",
+          "sourceMediaId": "1f-reception-overview",
+          "hotspotX": 52,
+          "hotspotY": 54,
+          "focusZoom": 2.4,
+          "configuration": {
+            "min": 1,
+            "max": 30
+          }
+        }
+      ],
+      "usageGuide": {
+        "title": "리셉션 이용 팁",
+        "common": [
+          "평일 & 주말 공통 럭키 드로우: 카운터 위 둥근 추첨기를 드르륵 돌려 나오는 숫자 구슬로 오늘의 락커 번호가 정해집니다."
+        ],
+        "weekday": [
+          "나만의 행운 번호 키를 받아 들고 탈의실로 향해, 방해 없는 온전한 고요 속으로 입장합니다."
+        ],
+        "weekend": [
+          "서로의 번호를 뽑아주며 유쾌하게 체크인합니다."
+        ],
+        "sourceId": "ig-1f-2026-10-30"
+      },
+      "sourceId": "ig-1f-2026-10-30",
+      "verificationStatus": "official",
+      "connections": [
+        {
+          "label": "카운터 왼쪽 멍때리는 방으로",
+          "transitionType": "walk",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-sauna",
+          "sourceMediaId": "1f-reception-overview",
+          "hotspotX": 13,
+          "hotspotY": 80
+        },
+        {
+          "label": "로비로",
+          "transitionType": "walk",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-lobby"
+        }
+      ]
+    },
+    {
+      "id": "1f-locker",
+      "floorId": "1f",
+      "name": "파우더 & 탈의실 공간",
+      "category": "locker",
+      "hotspotX": 89,
+      "hotspotY": 48,
+      "entranceCopy": "로비의 녹색 문을 열면 이어지는 정갈한 탈의실. 일상의 묵직한 옷과 짐을 훌훌 벗어두는 공간입니다.",
+      "description": "가장 가벼운 몸과 마음으로 갈아입는 공간입니다.",
+      "story": [
+        "로비의 녹색 문을 열면 이어지는 정갈한 탈의실. 일상의 묵직한 옷과 짐을 훌훌 벗어두고 가장 가벼운 몸과 마음으로 갈아입는 공간입니다.",
+        "뽀송하게 정돈할 수 있는 넓은 거울과 파우더존이 기다리고 있습니다.",
+        "사우나 후 민감해진 피부를 부드럽게 감싸줄 스킨케어 브랜드는 아직 고민 중이라고 해요."
+      ],
+      "coverImage": "/media/1f-locker/overview-720.webp",
+      "photos": [
+        {
+          "id": "1f-locker-overview",
+          "type": "image",
+          "src": "/media/1f-locker/overview.webp",
+          "srcSet": "/media/1f-locker/overview-720.webp 720w, /media/1f-locker/overview.webp 1054w",
+          "width": 1054,
+          "height": 676,
+          "alt": "화이트 라커와 거울, 파우더존이 보이는 탈의실 렌더링",
+          "viewpoint": {
+            "label": "탈의실 전체"
+          }
+        }
+      ],
+      "videos": [],
+      "features": [],
+      "discoverPoints": [
+        {
+          "id": "lockers",
+          "label": "라커",
+          "description": "일상의 묵직한 옷과 짐을 훌훌 벗어두는 곳입니다.",
+          "sourceMediaId": "1f-locker-overview",
+          "hotspotX": 40,
+          "hotspotY": 26,
+          "focusZoom": 2
+        },
+        {
+          "id": "mirror",
+          "label": "넓은 거울",
+          "description": "뽀송하게 정돈할 수 있는 넓은 거울이 기다리고 있습니다.",
+          "sourceMediaId": "1f-locker-overview",
+          "hotspotX": 68,
+          "hotspotY": 31,
+          "focusZoom": 2.2
+        },
+        {
+          "id": "powder",
+          "label": "파우더존",
+          "description": "사우나 후 민감해진 피부를 부드럽게 감싸줄 스킨케어 브랜드는 아직 고민 중이라고 해요.",
+          "sourceMediaId": "1f-locker-overview",
+          "hotspotX": 56,
+          "hotspotY": 50,
+          "focusZoom": 2.2
+        }
+      ],
+      "experiencePoints": [],
+      "usageGuide": {
+        "title": "탈의실 이용 팁",
+        "weekday": [
+          "1층과 지하 1층 각각 분위기와 매력이 다른 탈의실! 샤워실과 온탕까지 서로 다른 무드로 꾸며져 있어, 선착순 15분씩 취향에 맞는 층을 골라 입장합니다."
+        ],
+        "weekend": [
+          "1층 탈의실은 ‘여성 전용’, 지하 1층 탈의실은 ‘남성 전용’으로 편안하게 나뉘어 운영됩니다.",
+          "각자 사우나복으로 갈아입고 로비에서 만나요!"
+        ],
+        "sourceId": "ig-1f-2026-10-30"
+      },
+      "sourceId": "ig-1f-2026-10-30",
+      "verificationStatus": "official",
+      "connections": [
+        {
+          "label": "안쪽 샤워 공간으로",
+          "transitionType": "door",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-shower",
+          "sourceMediaId": "1f-locker-overview",
+          "hotspotX": 76,
+          "hotspotY": 64
+        },
+        {
+          "label": "녹색 문 밖 로비로",
+          "transitionType": "door",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-lobby"
+        }
+      ]
+    },
+    {
+      "id": "1f-shower",
+      "floorId": "1f",
+      "name": "샤워 공간 & 계절 과일 온탕",
+      "category": "water",
+      "hotspotX": 74,
+      "hotspotY": 52,
+      "entranceCopy": "단정한 여섯 개의 개별 샤워 공간과 함께 도란도란 몸을 녹이는 다정한 온탕입니다.",
+      "description": "도란도란 몸을 녹이는 다정한 온탕입니다.",
+      "story": [
+        "탈의실 안쪽으로 들어서면 마주하는 단정한 6개의 개별 샤워 공간과 함께 도란도란 몸을 녹이는 다정한 온탕입니다.",
+        "온탕 앞 널찍한 창은 세심한 특수 가공을 거쳐, 밖에서는 안이 전혀 보이지 않고 안에서만 고즈넉한 바깥 풍경을 편안하게 내다볼 수 있습니다. (해가 지고 밖이 어두워지면 안이 보일 염려가 있어, 저녁 타임에는 블라인드가 다정하게 스르륵 내려가요!)",
+        "우사나의 온탕은 계절의 생기를 담은 제철 과일을 듬뿍 넣어 끓여내는 ‘계절 과일탕’으로 채워집니다."
+      ],
+      "host": {
+        "characterId": "grapefruit",
+        "line": "이번엔 따뜻한 쪽입니다."
+      },
+      "coverImage": "/media/1f-shower/overview-720.webp",
+      "photos": [
+        {
+          "id": "1f-shower-overview",
+          "type": "image",
+          "src": "/media/1f-shower/overview.webp",
+          "srcSet": "/media/1f-shower/overview-720.webp 720w, /media/1f-shower/overview.webp 1054w",
+          "width": 1054,
+          "height": 676,
+          "alt": "개별 샤워 공간과 노란 타일 온탕, 넓은 창이 보이는 렌더링",
+          "viewpoint": {
+            "label": "샤워 & 온탕"
+          }
+        }
+      ],
+      "videos": [],
+      "features": [],
+      "discoverPoints": [
+        {
+          "id": "showers",
+          "label": "여섯 개의 개별 샤워 공간",
+          "description": "탈의실 안쪽으로 들어서면 단정한 6개의 개별 샤워 공간이 마주합니다.",
+          "sourceMediaId": "1f-shower-overview",
+          "hotspotX": 68,
+          "hotspotY": 40,
+          "focusZoom": 2.2
+        },
+        {
+          "id": "window",
+          "label": "넓은 창",
+          "description": "세심한 특수 가공을 거쳐, 밖에서는 안이 전혀 보이지 않고 안에서만 고즈넉한 바깥 풍경을 내다볼 수 있습니다. 저녁 타임에는 블라인드가 다정하게 스르륵 내려가요.",
+          "sourceMediaId": "1f-shower-overview",
+          "hotspotX": 36,
+          "hotspotY": 28,
+          "focusZoom": 2.2
+        }
+      ],
+      "experiencePoints": [
+        {
+          "id": "fruit",
+          "type": "fruit-bath",
+          "label": "계절 과일탕 살펴보기",
+          "description": "따끈한 온수에 몸을 푹 담그고 창밖을 바라보며 얼어붙은 일상의 긴장을 사르르 녹여보세요.",
+          "sourceMediaId": "1f-shower-overview",
+          "hotspotX": 45,
+          "hotspotY": 56,
+          "focusZoom": 2.6,
+          "configuration": {
+            "theme": "귤탕",
+            "themeNote": "11월 27일 오픈과 함께 소개된 첫 번째 겨울 테마예요. 은은한 향과 따뜻한 비타민 온기를 품은 향긋한 ‘귤탕’!",
+            "caution": "현재 운영 중인 테마는 우사나 공식 채널에서 확인해 주세요."
+          }
+        }
+      ],
+      "usageGuide": {
+        "title": "샤워 & 온탕 이용 팁",
+        "weekday": [
+          "1층과 지하 1층 각각 다른 무드를 지닌 온탕과 샤워실! 선착순 15분씩 취향에 맞는 층을 선택하여, 방해 없이 나만의 템포로 느긋하게 몸을 데웁니다."
+        ],
+        "sourceId": "ig-1f-2026-10-30"
+      },
+      "sourceId": "ig-1f-2026-10-30",
+      "verificationStatus": "official",
+      "connections": [
+        {
+          "label": "탈의실로",
+          "transitionType": "door",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-locker",
+          "sourceMediaId": "1f-shower-overview",
+          "hotspotX": 91,
+          "hotspotY": 62
+        }
+      ]
+    },
+    {
+      "id": "1f-sauna",
+      "floorId": "1f",
+      "name": "멍때리는 방",
+      "category": "sauna",
+      "hotspotX": 44,
+      "hotspotY": 27,
+      "subtitle": "파노라마 사우나",
+      "entranceCopy": "우사나의 여섯 개 사우나 중 가장 먼저 만나는 공간. 마당의 나무와 햇살을 내다보며 하염없이 생각을 비워내는 파노라마 사우나입니다.",
+      "description": "하염없이 생각을 비워내는 파노라마 사우나입니다.",
+      "story": [
+        "우사나의 여섯 개 사우나 중 가장 먼저 만나는 공간, 마당의 나무와 햇살을 통창으로 내다보며 하염없이 생각을 비워내는 파노라마 사우나입니다.",
+        "달궈진 사우나 스톤 위로 물을 끼얹는 수동 뢰윌리로, 그날 내 몸 컨디션에 맞춰 원하는 습도를 조절해보세요.",
+        "피어오르는 부드러운 증기를 맞으며 아무 생각 없이 가만히 앉아 땀을 흘리는 진정한 비움의 시간입니다."
+      ],
+      "host": {
+        "characterId": "cucumber",
+        "line": "뜨끈한 쪽입니다."
+      },
+      "coverImage": "/media/1f-sauna/overview-720.webp",
+      "photos": [
+        {
+          "id": "1f-sauna-overview",
+          "type": "image",
+          "src": "/media/1f-sauna/overview.webp",
+          "srcSet": "/media/1f-sauna/overview-720.webp 720w, /media/1f-sauna/overview.webp 1054w",
+          "width": 1054,
+          "height": 676,
+          "alt": "목재 벤치와 붉은 벽돌, 사우나 스톤이 보이는 멍때리는 방 렌더링",
+          "viewpoint": {
+            "label": "방 전체"
+          }
+        }
+      ],
+      "videos": [],
+      "features": [],
+      "discoverPoints": [
+        {
+          "id": "bench",
+          "label": "목재 벤치",
+          "description": "아무 생각 없이 가만히 앉아 땀을 흘리는 진정한 비움의 시간입니다.",
+          "sourceMediaId": "1f-sauna-overview",
+          "hotspotX": 70,
+          "hotspotY": 66,
+          "focusZoom": 2
+        },
+        {
+          "id": "terrace-door",
+          "label": "외기욕 테라스로 이어지는 문",
+          "description": "방 앞 문을 열고 나가면 기분 좋은 바람이 반기는 외기욕 테라스가 바로 눈앞에 펼쳐집니다!",
+          "sourceMediaId": "1f-sauna-overview",
+          "hotspotX": 55,
+          "hotspotY": 56,
+          "focusZoom": 2.2
+        }
+      ],
+      "experiencePoints": [
+        {
+          "id": "loyly",
+          "type": "loyly",
+          "label": "물 끼얹기",
+          "description": "달궈진 사우나 스톤 위로 물을 끼얹는 수동 뢰윌리로, 그날 내 몸 컨디션에 맞춰 원하는 습도를 조절해보세요.",
+          "sourceMediaId": "1f-sauna-overview",
+          "hotspotX": 36,
+          "hotspotY": 44,
+          "focusZoom": 2.6
+        },
+        {
+          "id": "window",
+          "type": "window-view",
+          "label": "통창 앞에서 멍때리기",
+          "description": "마당의 나무와 햇살을 통창으로 내다보며 하염없이 생각을 비워내 보세요. 원하는 만큼 머물다 가셔도 됩니다.",
+          "sourceMediaId": "1f-sauna-overview",
+          "hotspotX": 14,
+          "hotspotY": 66,
+          "focusZoom": 2
+        }
+      ],
+      "usageGuide": {
+        "title": "테라스 외기욕 이용 팁",
+        "common": [
+          "방 앞 문을 열고 나가면 기분 좋은 바람이 반기는 외기욕 테라스가 바로 눈앞에 펼쳐집니다!"
+        ],
+        "weekday": [
+          "마당과 마찬가지로 바깥 시선이 닿을 수 있어, 모든 사우나를 마친 뒤 사우나복을 입고 나오는 마지막 동선 코스로만 가볍게 즐겨주세요.",
+          "(맨몸 외기욕이 아쉬울 분들을 위해 2층 메인 내기욕 공간 천장을 뻥 뚫어두었으니 너무 서운해 마셔요..ㅎㅎ)"
+        ],
+        "weekend": [
+          "사우나복을 입고 뜨거운 방 안과 시원한 야외 테라스를 자유롭게 오갈 수 있습니다."
+        ],
+        "sourceId": "ig-1f-2026-10-30"
+      },
+      "sourceId": "ig-1f-2026-10-30",
+      "verificationStatus": "official",
+      "connections": [
+        {
+          "label": "리셉션 쪽으로",
+          "transitionType": "walk",
+          "verificationStatus": "official",
+          "targetSpaceId": "1f-reception",
+          "sourceMediaId": "1f-sauna-overview",
+          "hotspotX": 88,
+          "hotspotY": 64
         }
       ]
     },
@@ -284,13 +1032,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": [
-        {
-          "targetSpaceId": "1f-deck",
-          "label": "데크로",
-          "provisional": true
-        }
-      ]
+      "connections": [],
+      "verificationStatus": "unverified"
     },
     {
       "id": "2f-big-sauna",
@@ -304,7 +1047,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "2f-room-a",
@@ -318,7 +1062,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "2f-room-b",
@@ -332,7 +1077,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "2f-plunge",
@@ -346,7 +1092,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "2f-terrace",
@@ -360,7 +1107,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "2f-rest",
@@ -374,7 +1122,8 @@
       "photos": [],
       "videos": [],
       "features": [],
-      "connections": []
+      "connections": [],
+      "verificationStatus": "provisional"
     },
     {
       "id": "3f-lounge",
@@ -392,14 +1141,15 @@
         {
           "targetSpaceId": "3f-bar",
           "label": "바 쪽으로",
-          "provisional": true
+          "verificationStatus": "provisional"
         },
         {
           "targetSpaceId": "3f-terrace",
           "label": "난간 쪽으로",
-          "provisional": true
+          "verificationStatus": "provisional"
         }
-      ]
+      ],
+      "verificationStatus": "provisional"
     },
     {
       "id": "3f-bar",
@@ -417,9 +1167,10 @@
         {
           "targetSpaceId": "3f-lounge",
           "label": "라운지로",
-          "provisional": true
+          "verificationStatus": "provisional"
         }
-      ]
+      ],
+      "verificationStatus": "provisional"
     },
     {
       "id": "3f-terrace",
@@ -437,34 +1188,85 @@
         {
           "targetSpaceId": "3f-lounge",
           "label": "라운지로",
-          "provisional": true
+          "verificationStatus": "provisional"
         }
-      ]
+      ],
+      "verificationStatus": "provisional"
     }
   ],
   "tours": [
     {
       "id": "basic",
-      "title": "사우나 한 바퀴",
-      "description": "처음 오셨다면 이 순서로 둘러보세요. 순서는 실제 이용 동선이 확정되면 바뀔 수 있습니다.",
+      "title": "우사나 한 바퀴",
+      "hostId": "grapefruit",
+      "description": "온라인으로 1층을 둘러보기 위한 순서입니다. 실제 시설 이용 순서와는 다를 수 있어요.",
+      "steps": [
+        {
+          "id": "s01",
+          "spaceId": "1f-garden",
+          "title": "우사나에 들어오다"
+        },
+        {
+          "id": "s02",
+          "spaceId": "1f-lobby",
+          "title": "신발을 벗다",
+          "transitionType": "door"
+        },
+        {
+          "id": "s03",
+          "spaceId": "1f-reception",
+          "title": "오늘의 번호를 뽑다",
+          "suggestedExperience": "lucky",
+          "transitionType": "walk"
+        },
+        {
+          "id": "s04",
+          "spaceId": "1f-locker",
+          "title": "가볍게 갈아입다",
+          "transitionType": "door"
+        },
+        {
+          "id": "s05",
+          "spaceId": "1f-shower",
+          "title": "따뜻한 물을 만나다",
+          "suggestedExperience": "fruit",
+          "transitionType": "door"
+        },
+        {
+          "id": "s06",
+          "spaceId": "1f-sauna",
+          "title": "아무 생각 없이 앉아보다",
+          "suggestedExperience": "loyly",
+          "transitionType": "walk"
+        },
+        {
+          "id": "s07",
+          "spaceId": "1f-deck",
+          "title": "바깥 공기를 만나다",
+          "suggestedExperience": "rest",
+          "transitionType": "walk",
+          "entranceCopy": "멍때리는 방 앞 외기욕 테라스, 마당, 그리고 데크까지. 평일에는 모든 사우나를 마친 뒤 사우나복을 입고 마지막 코스로 즐기는 곳이에요."
+        }
+      ],
       "spaceIds": [
+        "1f-garden",
+        "1f-lobby",
+        "1f-reception",
         "1f-locker",
         "1f-shower",
         "1f-sauna",
-        "b1-sauna",
-        "b1-bath",
-        "1f-pool",
-        "1f-deck",
-        "1f-garden",
-        "2f-big-sauna",
-        "2f-room-a",
-        "2f-plunge",
-        "2f-terrace",
-        "3f-lounge",
-        "3f-bar"
+        "1f-deck"
       ],
-      "stepNotes": {},
-      "hostId": "grapefruit"
+      "stepNotes": {}
+    }
+  ],
+  "sources": [
+    {
+      "id": "ig-1f-2026-10-30",
+      "label": "우사나 공식 인스타그램 1층 공간 소개 (SECTION 1–6)",
+      "url": "https://www.instagram.com/usana_sauna/",
+      "publishedDate": "2026-10-30",
+      "verifiedDate": null
     }
   ]
 }

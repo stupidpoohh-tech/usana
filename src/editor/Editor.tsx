@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { ArrowDown, ArrowUp, Download, Eye, Monitor, Plus, Save, Smartphone, Trash2, Upload, X, RotateCcw, Crosshair } from 'lucide-react';
 import raw from '../data/tour.json';
-import type { Category, Connection, Content, Floor, Media, Space } from '../content';
-import { CATEGORY_LABEL, DRAFT_KEY, loadContent, mediaOf } from '../content';
+import type { Category, Content, ExperienceType, Floor, Media, Space, Tour, TourStep, TransitionType, VerificationStatus } from '../content';
+import { CATEGORY_LABEL, DRAFT_KEY, EXPERIENCE_LABEL, TRANSITION_LABEL, loadContent, mediaOf, stepsOf } from '../content';
 import { useFitBox } from '../hooks';
 import './editor.css';
 
@@ -69,7 +69,10 @@ export default function Editor() {
       d.spaces = d.spaces.filter((s) => s.id !== id);
       d.floors.forEach((f) => (f.spaceIds = f.spaceIds.filter((x) => x !== id)));
       d.spaces.forEach((s) => (s.connections = s.connections.filter((c) => c.targetSpaceId !== id)));
-      d.tours.forEach((t) => (t.spaceIds = t.spaceIds.filter((x) => x !== id)));
+      d.tours.forEach((t) => {
+        t.spaceIds = t.spaceIds.filter((x) => x !== id);
+        if (t.steps) t.steps = t.steps.filter((x) => x.spaceId !== id);
+      });
     });
     setSelectedId(undefined);
   };
@@ -86,6 +89,7 @@ export default function Editor() {
       d.floors.forEach((f) => (f.spaceIds = f.spaceIds.map((x) => (x === oldId ? newId : x))));
       d.tours.forEach((t) => {
         t.spaceIds = t.spaceIds.map((x) => (x === oldId ? newId : x));
+        t.steps?.forEach((x) => x.spaceId === oldId && (x.spaceId = newId));
         if (t.stepNotes?.[oldId]) {
           t.stepNotes[newId] = t.stepNotes[oldId];
           delete t.stepNotes[oldId];
@@ -305,50 +309,188 @@ function PointCanvas({ src, ratio, points, selectedId, onSelect, onMove, onAdd }
 }
 
 /* ───────── 공간 폼 ───────── */
+type PointList = 'connections' | 'discoverPoints' | 'experiencePoints' | 'viewpoints';
+const TRANSITIONS: TransitionType[] = ['door', 'walk', 'stairs-up', 'stairs-down', 'map'];
+const EXPERIENCES: ExperienceType[] = ['lucky-draw', 'loyly', 'fruit-bath', 'outdoor-rest', 'window-view'];
+const STATUSES: VerificationStatus[] = ['official', 'provisional', 'unverified'];
+const lines = (v?: string[]) => (v ?? []).join('\n');
+const toLines = (s: string) => s.split('\n').map((l) => l.trim()).filter(Boolean);
+
 function SpaceForm({ space, content, onChange, onRename, onDelete }: {
   space: Space; content: Content; onChange: (fn: (s: Space) => void) => void; onRename: (id: string) => void; onDelete: () => void;
 }) {
-  const [placing, setPlacing] = useState<number>();
+  const [placing, setPlacing] = useState<{ list: PointList; index: number }>();
   const allMedia = mediaOf(space);
-  const placingConn = placing !== undefined ? space.connections[placing] : undefined;
-  const placingMedia = placingConn ? allMedia.find((m) => m.id === placingConn.sourceMediaId) : undefined;
+  const mediaSelect = (value: string | undefined, set: (v: string | undefined) => void, emptyLabel = '사용 안 함') => (
+    <select value={value ?? ''} onChange={(e) => set(e.target.value || undefined)}>
+      <option value="">{emptyLabel}</option>
+      {allMedia.map((m) => <option key={m.id} value={m.id}>{m.id} · {m.alt}</option>)}
+    </select>
+  );
+
+  // 좌표 찍기 대상
+  const placingInfo = (() => {
+    if (!placing) return undefined;
+    const item = (space[placing.list] as unknown as Record<string, unknown>[] | undefined)?.[placing.index];
+    if (!item) return undefined;
+    const mediaId = (placing.list === 'viewpoints' ? item.mediaId : item.sourceMediaId) as string | undefined;
+    const media = allMedia.find((m) => m.id === mediaId);
+    const xKey = placing.list === 'viewpoints' ? 'focusX' : 'hotspotX';
+    const yKey = placing.list === 'viewpoints' ? 'focusY' : 'hotspotY';
+    return { item, media, xKey, yKey };
+  })();
+  const setXY = (x: number, y: number) =>
+    onChange((s) => {
+      const arr = s[placing!.list] as unknown as Record<string, unknown>[];
+      arr[placing!.index][placingInfo!.xKey] = round(x);
+      arr[placing!.index][placingInfo!.yKey] = round(y);
+    });
+  const others = (() => {
+    if (!placingInfo?.media) return [] as Point[];
+    const mid = placingInfo.media.id;
+    const pts: Point[] = [];
+    (space.discoverPoints ?? []).forEach((p) => p.sourceMediaId === mid && pts.push({ id: `d-${p.id}`, x: p.hotspotX, y: p.hotspotY, label: '+', title: p.label }));
+    (space.experiencePoints ?? []).forEach((p) => p.sourceMediaId === mid && pts.push({ id: `e-${p.id}`, x: p.hotspotX, y: p.hotspotY, label: '★', title: p.label }));
+    space.connections.forEach((c, i) => c.sourceMediaId === mid && typeof c.hotspotX === 'number' && pts.push({ id: `c-${i}`, x: c.hotspotX, y: c.hotspotY ?? 50, label: '→', title: c.label }));
+    return pts;
+  })();
+  const currentKey = placing ? `${placing.list === 'discoverPoints' ? 'd' : placing.list === 'experiencePoints' ? 'e' : placing.list === 'connections' ? 'c' : 'v'}-${placing.list === 'connections' ? placing.index : (placingInfo?.item.id as string)}` : '';
+  const pin = (list: PointList, index: number) => (
+    <button className={`ed-icon ${placing?.list === list && placing.index === index ? 'on' : ''}`} title="이미지 위에 위치 찍기" onClick={() => setPlacing(placing?.list === list && placing.index === index ? undefined : { list, index })}>
+      <Crosshair size={14} />
+    </button>
+  );
 
   return (
     <div className="ed-form">
+      <h3>기본</h3>
       <Field label="id (변경 시 참조도 함께 바뀜)">
         <input defaultValue={space.id} onBlur={(e) => onRename(e.target.value)} />
       </Field>
-      <Field label="공간 이름">
-        <input value={space.name} onChange={(e) => onChange((s) => (s.name = e.target.value))} />
-      </Field>
-      <Field label="분류">
-        <select value={space.category} onChange={(e) => onChange((s) => (s.category = e.target.value as Category))}>
-          {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]} ({c})</option>)}
-        </select>
-      </Field>
       <div className="ed-row">
-        <Field label="x %"><input type="number" step="0.1" value={space.hotspotX} onChange={(e) => onChange((s) => (s.hotspotX = Number(e.target.value)))} /></Field>
-        <Field label="y %"><input type="number" step="0.1" value={space.hotspotY} onChange={(e) => onChange((s) => (s.hotspotY = Number(e.target.value)))} /></Field>
+        <Field label="공식 공간명"><input value={space.name} onChange={(e) => onChange((s) => (s.name = e.target.value))} /></Field>
+        <Field label="부가 명칭"><input value={space.subtitle ?? ''} onChange={(e) => onChange((s) => (s.subtitle = e.target.value || undefined))} /></Field>
       </div>
-      <Field label="짧은 설명 (확인된 내용만)">
-        <textarea rows={3} value={space.description} onChange={(e) => onChange((s) => (s.description = e.target.value))} />
-      </Field>
-      <Field label="특징 (한 줄에 하나)">
-        <textarea rows={3} value={space.features.join('\n')} onChange={(e) => onChange((s) => (s.features = e.target.value.split('\n').filter((l) => l.trim())))} />
-      </Field>
+      <div className="ed-row">
+        <Field label="분류">
+          <select value={space.category} onChange={(e) => onChange((s) => (s.category = e.target.value as Category))}>
+            {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]} ({c})</option>)}
+          </select>
+        </Field>
+        <Field label="확인 상태">
+          <select value={space.verificationStatus ?? ''} onChange={(e) => onChange((s) => (s.verificationStatus = (e.target.value || undefined) as VerificationStatus | undefined))}>
+            <option value="">-</option>
+            {STATUSES.map((v) => <option key={v} value={v}>{v}</option>)}
+          </select>
+        </Field>
+      </div>
+      <div className="ed-row">
+        <Field label="모형 x %"><input type="number" step="0.1" value={space.hotspotX} onChange={(e) => onChange((s) => (s.hotspotX = Number(e.target.value)))} /></Field>
+        <Field label="모형 y %"><input type="number" step="0.1" value={space.hotspotY} onChange={(e) => onChange((s) => (s.hotspotY = Number(e.target.value)))} /></Field>
+      </div>
+
+      <h3>소개</h3>
+      <Field label="진입 문구 (1~2문장)"><textarea rows={2} value={space.entranceCopy ?? ''} onChange={(e) => onChange((s) => (s.entranceCopy = e.target.value || undefined))} /></Field>
+      <Field label="짧은 설명"><input value={space.description} onChange={(e) => onChange((s) => (s.description = e.target.value))} /></Field>
+      <Field label="공간 이야기 (한 줄에 한 문단)"><textarea rows={4} value={lines(space.story)} onChange={(e) => onChange((s) => (s.story = toLines(e.target.value)))} /></Field>
+      <div className="ed-row">
+        <Field label="안내 캐릭터">
+          <select value={space.host?.characterId ?? ''} onChange={(e) => onChange((s) => (s.host = e.target.value ? { characterId: e.target.value, line: s.host?.line } : undefined))}>
+            <option value="">없음</option>
+            {content.characters.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+          </select>
+        </Field>
+        <Field label="말풍선"><input value={space.host?.line ?? ''} disabled={!space.host} onChange={(e) => onChange((s) => s.host && (s.host.line = e.target.value || undefined))} /></Field>
+      </div>
       <Field label="대표 이미지 경로">
-        <input placeholder="/media/1f-sauna/cover.webp" value={space.coverImage ?? ''} onChange={(e) => onChange((s) => (s.coverImage = e.target.value))} />
+        <input placeholder="/media/1f-sauna/overview-720.webp" value={space.coverImage ?? ''} onChange={(e) => onChange((s) => (s.coverImage = e.target.value))} />
       </Field>
 
-      <MediaList title="사진" type="image" items={space.photos} spaceId={space.id} onChange={(items) => onChange((s) => (s.photos = items))} />
+      <MediaList title="이미지" type="image" items={space.photos} spaceId={space.id} onChange={(items) => onChange((s) => (s.photos = items))} />
       <MediaList title="영상" type="video" items={space.videos} spaceId={space.id} onChange={(items) => onChange((s) => (s.videos = items))} />
+
+      <h3>시점 <small>{space.viewpoints?.length ?? 0} · 비우면 이미지마다 하나씩</small></h3>
+      {(space.viewpoints ?? []).map((v, i) => (
+        <div key={i} className="ed-card">
+          <div className="ed-row">
+            <Field label="id"><input value={v.id} onChange={(e) => onChange((s) => (s.viewpoints![i].id = e.target.value))} /></Field>
+            <Field label="이름"><input value={v.label} onChange={(e) => onChange((s) => (s.viewpoints![i].label = e.target.value))} /></Field>
+            <button className="ed-icon" onClick={() => onChange((s) => s.viewpoints!.splice(i, 1))}><Trash2 size={14} /></button>
+          </div>
+          <Field label="이미지">{mediaSelect(v.mediaId, (m) => onChange((s) => (s.viewpoints![i].mediaId = m ?? '')), '선택…')}</Field>
+          <div className="ed-row">
+            <Field label="처음 배율"><input type="number" step="0.1" value={v.initialZoom ?? ''} onChange={(e) => onChange((s) => (s.viewpoints![i].initialZoom = e.target.value === '' ? undefined : Number(e.target.value)))} /></Field>
+            <Field label="중심 x %"><input type="number" step="0.1" value={v.focusX ?? ''} onChange={(e) => onChange((s) => (s.viewpoints![i].focusX = e.target.value === '' ? undefined : Number(e.target.value)))} /></Field>
+            <Field label="중심 y %"><input type="number" step="0.1" value={v.focusY ?? ''} onChange={(e) => onChange((s) => (s.viewpoints![i].focusY = e.target.value === '' ? undefined : Number(e.target.value)))} /></Field>
+            {pin('viewpoints', i)}
+          </div>
+        </div>
+      ))}
+      <button className="ed-add" onClick={() => onChange((s) => (s.viewpoints = [...(s.viewpoints ?? []), { id: `vp${(s.viewpoints?.length ?? 0) + 1}`, label: '새 시점', mediaId: allMedia[0]?.id ?? '' }]))}>
+        <Plus size={14} /> 시점 추가
+      </button>
+
+      <h3>발견 포인트 <small>{space.discoverPoints?.length ?? 0}</small></h3>
+      {(space.discoverPoints ?? []).map((p, i) => (
+        <div key={i} className="ed-card">
+          <div className="ed-row">
+            <Field label="id"><input value={p.id} onChange={(e) => onChange((s) => (s.discoverPoints![i].id = e.target.value))} /></Field>
+            <Field label="이름"><input value={p.label} onChange={(e) => onChange((s) => (s.discoverPoints![i].label = e.target.value))} /></Field>
+            <button className="ed-icon" onClick={() => onChange((s) => s.discoverPoints!.splice(i, 1))}><Trash2 size={14} /></button>
+          </div>
+          <Field label="설명"><textarea rows={2} value={p.description} onChange={(e) => onChange((s) => (s.discoverPoints![i].description = e.target.value))} /></Field>
+          <Field label="이미지">{mediaSelect(p.sourceMediaId, (m) => onChange((s) => (s.discoverPoints![i].sourceMediaId = m ?? '')), '선택…')}</Field>
+          <div className="ed-row">
+            <Field label="x %"><input type="number" step="0.1" value={p.hotspotX} onChange={(e) => onChange((s) => (s.discoverPoints![i].hotspotX = Number(e.target.value)))} /></Field>
+            <Field label="y %"><input type="number" step="0.1" value={p.hotspotY} onChange={(e) => onChange((s) => (s.discoverPoints![i].hotspotY = Number(e.target.value)))} /></Field>
+            <Field label="확대"><input type="number" step="0.1" value={p.focusZoom ?? ''} onChange={(e) => onChange((s) => (s.discoverPoints![i].focusZoom = e.target.value === '' ? undefined : Number(e.target.value)))} /></Field>
+            {pin('discoverPoints', i)}
+          </div>
+        </div>
+      ))}
+      <button className="ed-add" onClick={() => onChange((s) => (s.discoverPoints = [...(s.discoverPoints ?? []), { id: `point${(s.discoverPoints?.length ?? 0) + 1}`, label: '새 포인트', description: '', sourceMediaId: allMedia[0]?.id ?? '', hotspotX: 50, hotspotY: 50, focusZoom: 2 }]))}>
+        <Plus size={14} /> 발견 포인트 추가
+      </button>
+
+      <h3>체험 포인트 <small>{space.experiencePoints?.length ?? 0}</small></h3>
+      {(space.experiencePoints ?? []).map((p, i) => (
+        <div key={i} className="ed-card">
+          <div className="ed-row">
+            <Field label="id"><input value={p.id} onChange={(e) => onChange((s) => (s.experiencePoints![i].id = e.target.value))} /></Field>
+            <Field label="유형">
+              <select value={p.type} onChange={(e) => onChange((s) => (s.experiencePoints![i].type = e.target.value as ExperienceType))}>
+                {EXPERIENCES.map((t) => <option key={t} value={t}>{EXPERIENCE_LABEL[t]} ({t})</option>)}
+              </select>
+            </Field>
+            <button className="ed-icon" onClick={() => onChange((s) => s.experiencePoints!.splice(i, 1))}><Trash2 size={14} /></button>
+          </div>
+          <Field label="버튼 이름"><input value={p.label} onChange={(e) => onChange((s) => (s.experiencePoints![i].label = e.target.value))} /></Field>
+          <Field label="안내 문구"><textarea rows={2} value={p.description} onChange={(e) => onChange((s) => (s.experiencePoints![i].description = e.target.value))} /></Field>
+          <Field label="이미지">{mediaSelect(p.sourceMediaId, (m) => onChange((s) => (s.experiencePoints![i].sourceMediaId = m ?? '')), '선택…')}</Field>
+          <div className="ed-row">
+            <Field label="x %"><input type="number" step="0.1" value={p.hotspotX} onChange={(e) => onChange((s) => (s.experiencePoints![i].hotspotX = Number(e.target.value)))} /></Field>
+            <Field label="y %"><input type="number" step="0.1" value={p.hotspotY} onChange={(e) => onChange((s) => (s.experiencePoints![i].hotspotY = Number(e.target.value)))} /></Field>
+            <Field label="확대"><input type="number" step="0.1" value={p.focusZoom ?? ''} onChange={(e) => onChange((s) => (s.experiencePoints![i].focusZoom = e.target.value === '' ? undefined : Number(e.target.value)))} /></Field>
+            {pin('experiencePoints', i)}
+          </div>
+          <Field label="설정 (JSON)">
+            <textarea rows={2} defaultValue={p.configuration ? JSON.stringify(p.configuration) : ''} onBlur={(e) => {
+              try { const v = e.target.value.trim() ? JSON.parse(e.target.value) : undefined; onChange((s) => (s.experiencePoints![i].configuration = v)); } catch { alert('JSON 형식이 아닙니다.'); }
+            }} />
+          </Field>
+        </div>
+      ))}
+      <button className="ed-add" onClick={() => onChange((s) => (s.experiencePoints = [...(s.experiencePoints ?? []), { id: `xp${(s.experiencePoints?.length ?? 0) + 1}`, type: 'window-view', label: '새 체험', description: '', sourceMediaId: allMedia[0]?.id ?? '', hotspotX: 50, hotspotY: 50, focusZoom: 2 }]))}>
+        <Plus size={14} /> 체험 포인트 추가
+      </button>
 
       <h3>이어지는 공간</h3>
       {space.connections.map((c, i) => (
         <div key={i} className="ed-card">
           <div className="ed-row">
-            <Field label="대상">
-              <select value={c.targetSpaceId} onChange={(e) => onChange((s) => (s.connections[i].targetSpaceId = e.target.value))}>
+            <Field label="대상 공간">
+              <select value={c.targetSpaceId ?? ''} onChange={(e) => onChange((s) => (s.connections[i].targetSpaceId = e.target.value || undefined))}>
+                <option value="">(층 전체로 이동)</option>
                 {content.spaces.filter((t) => t.id !== space.id).map((t) => (
                   <option key={t.id} value={t.id}>{content.floors.find((f) => f.id === t.floorId)?.label} {t.name} ({t.id})</option>
                 ))}
@@ -356,48 +498,79 @@ function SpaceForm({ space, content, onChange, onRename, onDelete }: {
             </Field>
             <button className="ed-icon" title="연결 삭제" onClick={() => onChange((s) => s.connections.splice(i, 1))}><Trash2 size={14} /></button>
           </div>
-          <Field label="버튼 문구"><input value={c.label ?? ''} onChange={(e) => onChange((s) => (s.connections[i].label = e.target.value))} /></Field>
-          <Field label="이동 영상 경로"><input value={c.transitionVideo ?? ''} onChange={(e) => onChange((s) => (s.connections[i].transitionVideo = e.target.value || undefined))} /></Field>
-          <Field label="사진 위 이동 핫스팟 (출입문 위치)">
-            <select value={c.sourceMediaId ?? ''} onChange={(e) => onChange((s) => { s.connections[i].sourceMediaId = e.target.value || undefined; })}>
-              <option value="">사용 안 함</option>
-              {allMedia.map((m) => <option key={m.id} value={m.id}>{m.id} · {m.alt}</option>)}
-            </select>
-          </Field>
+          {!c.targetSpaceId && (
+            <Field label="대상 층">
+              <select value={c.targetFloorId ?? ''} onChange={(e) => onChange((s) => (s.connections[i].targetFloorId = e.target.value || undefined))}>
+                <option value="">선택…</option>
+                {content.floors.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+              </select>
+            </Field>
+          )}
+          <div className="ed-row">
+            <Field label="버튼 문구"><input value={c.label ?? ''} onChange={(e) => onChange((s) => (s.connections[i].label = e.target.value))} /></Field>
+            <Field label="이동 유형">
+              <select value={c.transitionType ?? ''} onChange={(e) => onChange((s) => (s.connections[i].transitionType = (e.target.value || undefined) as TransitionType | undefined))}>
+                <option value="">자동</option>
+                {TRANSITIONS.map((t) => <option key={t} value={t}>{TRANSITION_LABEL[t]} ({t})</option>)}
+              </select>
+            </Field>
+          </div>
+          <Field label="이동 영상 경로 (실제 파일이 있을 때만)"><input value={c.transitionVideo ?? ''} onChange={(e) => onChange((s) => (s.connections[i].transitionVideo = e.target.value || undefined))} /></Field>
+          <Field label="이미지 위 이동 핫스팟">{mediaSelect(c.sourceMediaId, (m) => onChange((s) => (s.connections[i].sourceMediaId = m)))}</Field>
           {c.sourceMediaId && (
             <div className="ed-row">
               <Field label="x %"><input type="number" step="0.1" value={c.hotspotX ?? ''} onChange={(e) => onChange((s) => (s.connections[i].hotspotX = Number(e.target.value)))} /></Field>
               <Field label="y %"><input type="number" step="0.1" value={c.hotspotY ?? ''} onChange={(e) => onChange((s) => (s.connections[i].hotspotY = Number(e.target.value)))} /></Field>
-              <button className="ed-icon" title="사진 위에 찍기" onClick={() => setPlacing(placing === i ? undefined : i)}><Crosshair size={14} /></button>
+              {pin('connections', i)}
             </div>
           )}
-          <label className="ed-check">
-            <input type="checkbox" checked={!!c.provisional} onChange={(e) => onChange((s) => (s.connections[i].provisional = e.target.checked || undefined))} />
-            동선 미확인 (임시)
-          </label>
+          <div className="ed-row">
+            <Field label="도착 이미지 id (선택)"><input value={c.targetMediaId ?? ''} onChange={(e) => onChange((s) => (s.connections[i].targetMediaId = e.target.value || undefined))} /></Field>
+            <Field label="확인 상태">
+              <select value={c.verificationStatus ?? ''} onChange={(e) => onChange((s) => (s.connections[i].verificationStatus = (e.target.value || undefined) as VerificationStatus | undefined))}>
+                <option value="">-</option>
+                {STATUSES.map((v) => <option key={v} value={v}>{v}</option>)}
+              </select>
+            </Field>
+          </div>
         </div>
       ))}
-      <button className="ed-add" onClick={() => onChange((s) => s.connections.push({ targetSpaceId: content.spaces.find((t) => t.id !== s.id)!.id } as Connection))}>
+      <button className="ed-add" onClick={() => onChange((s) => s.connections.push({ targetSpaceId: content.spaces.find((t) => t.id !== s.id)!.id, verificationStatus: 'provisional' }))}>
         <Plus size={14} /> 연결 추가
       </button>
 
-      {placingConn && (
+      <h3>이용 안내</h3>
+      <Field label="제목"><input value={space.usageGuide?.title ?? ''} onChange={(e) => onChange((s) => (s.usageGuide = { ...s.usageGuide, title: e.target.value || undefined }))} /></Field>
+      <Field label="공통 (한 줄에 하나)"><textarea rows={2} value={lines(space.usageGuide?.common)} onChange={(e) => onChange((s) => (s.usageGuide = { ...s.usageGuide, common: toLines(e.target.value) }))} /></Field>
+      <Field label="평일"><textarea rows={3} value={lines(space.usageGuide?.weekday)} onChange={(e) => onChange((s) => (s.usageGuide = { ...s.usageGuide, weekday: toLines(e.target.value) }))} /></Field>
+      <Field label="주말"><textarea rows={3} value={lines(space.usageGuide?.weekend)} onChange={(e) => onChange((s) => (s.usageGuide = { ...s.usageGuide, weekend: toLines(e.target.value) }))} /></Field>
+      <Field label="출처">
+        <select value={space.sourceId ?? ''} onChange={(e) => onChange((s) => { s.sourceId = e.target.value || undefined; if (s.usageGuide) s.usageGuide.sourceId = s.sourceId; })}>
+          <option value="">없음</option>
+          {(content.sources ?? []).map((src) => <option key={src.id} value={src.id}>{src.label} ({src.publishedDate})</option>)}
+        </select>
+      </Field>
+
+      {placing && (
         <div className="ed-placing">
           <div className="ed-placing-head">
-            <span>사진에서 출입문 위치를 클릭하세요</span>
+            <span>이미지에서 위치를 클릭하세요</span>
             <button className="ed-icon" onClick={() => setPlacing(undefined)}><X size={14} /></button>
           </div>
-          {placingMedia ? (
+          {placingInfo?.media ? (
             <PointCanvas
-              src={placingMedia.type === 'video' ? placingMedia.poster ?? '' : placingMedia.src}
-              ratio={4 / 3}
-              points={typeof placingConn.hotspotX === 'number' ? [{ id: 'door', x: placingConn.hotspotX, y: placingConn.hotspotY ?? 50, label: '→' }] : []}
+              src={placingInfo.media.type === 'video' ? placingInfo.media.poster ?? '' : placingInfo.media.src}
+              ratio={placingInfo.media.width && placingInfo.media.height ? placingInfo.media.width / placingInfo.media.height : 4 / 3}
+              points={placing.list === 'viewpoints'
+                ? typeof placingInfo.item.focusX === 'number' ? [{ id: currentKey, x: placingInfo.item.focusX as number, y: (placingInfo.item.focusY as number) ?? 50, label: '◎' }] : []
+                : others}
+              selectedId={currentKey}
               onSelect={() => {}}
-              onMove={(_, x, y) => onChange((s) => { s.connections[placing!].hotspotX = round(x); s.connections[placing!].hotspotY = round(y); })}
-              onAdd={(x, y) => onChange((s) => { s.connections[placing!].hotspotX = round(x); s.connections[placing!].hotspotY = round(y); })}
+              onMove={(id, x, y) => id === currentKey && setXY(x, y)}
+              onAdd={setXY}
             />
           ) : (
-            <p className="ed-empty">먼저 연결할 사진을 고르세요.</p>
+            <p className="ed-empty">먼저 이미지를 고르세요.</p>
           )}
         </div>
       )}
@@ -406,6 +579,7 @@ function SpaceForm({ space, content, onChange, onRename, onDelete }: {
     </div>
   );
 }
+
 
 function MediaList({ title, type, items, spaceId, onChange }: { title: string; type: 'image' | 'video'; items: Media[]; spaceId: string; onChange: (m: Media[]) => void }) {
   const set = (i: number, patch: Partial<Media>) => onChange(items.map((m, j) => (j === i ? { ...m, ...patch } : m)));
@@ -420,6 +594,11 @@ function MediaList({ title, type, items, spaceId, onChange }: { title: string; t
             <button className="ed-icon" title="삭제" onClick={() => onChange(items.filter((_, j) => j !== i))}><Trash2 size={14} /></button>
           </div>
           <Field label="경로 (public 기준 또는 R2 URL)"><input value={m.src} onChange={(e) => set(i, { src: e.target.value })} /></Field>
+          <div className="ed-row">
+            <Field label="srcset (선택)"><input value={m.srcSet ?? ''} onChange={(e) => set(i, { srcSet: e.target.value || undefined })} /></Field>
+            <Field label="가로 px"><input type="number" value={m.width ?? ''} onChange={(e) => set(i, { width: e.target.value === '' ? undefined : Number(e.target.value) })} /></Field>
+            <Field label="세로 px"><input type="number" value={m.height ?? ''} onChange={(e) => set(i, { height: e.target.value === '' ? undefined : Number(e.target.value) })} /></Field>
+          </div>
           {type === 'video' && <Field label="포스터 이미지"><input value={m.poster ?? ''} onChange={(e) => set(i, { poster: e.target.value || undefined })} /></Field>}
           <Field label="대체 텍스트"><input value={m.alt} onChange={(e) => set(i, { alt: e.target.value })} /></Field>
           <Field label="캡션"><input value={m.caption ?? ''} onChange={(e) => set(i, { caption: e.target.value || undefined })} /></Field>
@@ -466,8 +645,17 @@ function TourForm({ content, update }: { content: Content; update: (fn: (d: Cont
     const s = content.spaces.find((x) => x.id === id);
     return s ? `${content.floors.find((f) => f.id === s.floorId)?.label} ${s.name}` : `${id} (없음)`;
   };
-  const edit = (fn: (t: Content['tours'][number]) => void) => update((d) => { const t = d.tours.find((x) => x.id === tourId); if (t) fn(t); });
+  // 예전 spaceIds 형식이면 단계로 바꿔서 편집하고, spaceIds도 함께 맞춘다
+  const edit = (fn: (steps: TourStep[], t: Tour) => void) =>
+    update((d) => {
+      const t = d.tours.find((x) => x.id === tourId);
+      if (!t) return;
+      if (!t.steps?.length) t.steps = stepsOf(t).map((s, i) => ({ ...s, id: `s${String(i + 1).padStart(2, '0')}` }));
+      fn(t.steps, t);
+      t.spaceIds = t.steps.map((s) => s.spaceId);
+    });
   if (!tour) return <p className="ed-empty">투어가 없습니다.</p>;
+  const steps = stepsOf(tour);
   return (
     <div className="ed-form">
       <Field label="투어">
@@ -475,24 +663,42 @@ function TourForm({ content, update }: { content: Content; update: (fn: (d: Cont
           {content.tours.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
         </select>
       </Field>
-      <Field label="제목"><input value={tour.title} onChange={(e) => edit((t) => (t.title = e.target.value))} /></Field>
-      <Field label="설명"><textarea rows={2} value={tour.description} onChange={(e) => edit((t) => (t.description = e.target.value))} /></Field>
-      <h3>순서 <small>{tour.spaceIds.length}</small></h3>
+      <Field label="제목"><input value={tour.title} onChange={(e) => update((d) => { const t = d.tours.find((x) => x.id === tourId); if (t) t.title = e.target.value; })} /></Field>
+      <Field label="설명"><textarea rows={2} value={tour.description} onChange={(e) => update((d) => { const t = d.tours.find((x) => x.id === tourId); if (t) t.description = e.target.value; })} /></Field>
+      <h3>단계 <small>{steps.length}</small></h3>
       <ol className="ed-steps">
-        {tour.spaceIds.map((id, i) => (
-          <li key={`${id}-${i}`}>
-            <div className="ed-row">
-              <span className="ed-step-name"><b>{i + 1}</b> {label(id)}</span>
-              <button className="ed-icon" onClick={() => edit((t) => { if (i > 0) [t.spaceIds[i - 1], t.spaceIds[i]] = [t.spaceIds[i], t.spaceIds[i - 1]]; })}><ArrowUp size={13} /></button>
-              <button className="ed-icon" onClick={() => edit((t) => { if (i < t.spaceIds.length - 1) [t.spaceIds[i + 1], t.spaceIds[i]] = [t.spaceIds[i], t.spaceIds[i + 1]]; })}><ArrowDown size={13} /></button>
-              <button className="ed-icon" onClick={() => edit((t) => t.spaceIds.splice(i, 1))}><Trash2 size={13} /></button>
-            </div>
-            <input placeholder="이 단계 한 줄 (선택)" value={tour.stepNotes?.[id] ?? ''} onChange={(e) => edit((t) => { t.stepNotes = { ...t.stepNotes, [id]: e.target.value }; if (!e.target.value) delete t.stepNotes[id]; })} />
-          </li>
-        ))}
+        {steps.map((st, i) => {
+          const sp = content.spaces.find((x) => x.id === st.spaceId);
+          return (
+            <li key={`${st.id}-${i}`} className="ed-card">
+              <div className="ed-row">
+                <span className="ed-step-name"><b>{i + 1}</b> {label(st.spaceId)}</span>
+                <button className="ed-icon" onClick={() => edit((s) => { if (i > 0) [s[i - 1], s[i]] = [s[i], s[i - 1]]; })}><ArrowUp size={13} /></button>
+                <button className="ed-icon" onClick={() => edit((s) => { if (i < s.length - 1) [s[i + 1], s[i]] = [s[i], s[i + 1]]; })}><ArrowDown size={13} /></button>
+                <button className="ed-icon" onClick={() => edit((s) => s.splice(i, 1))}><Trash2 size={13} /></button>
+              </div>
+              <Field label="단계 제목"><input value={st.title ?? ''} onChange={(e) => edit((s) => (s[i].title = e.target.value || undefined))} /></Field>
+              <Field label="단계 안내 문구 (비우면 공간 진입 문구)"><textarea rows={2} value={st.entranceCopy ?? ''} onChange={(e) => edit((s) => (s[i].entranceCopy = e.target.value || undefined))} /></Field>
+              <div className="ed-row">
+                <Field label="권장 체험">
+                  <select value={st.suggestedExperience ?? ''} onChange={(e) => edit((s) => (s[i].suggestedExperience = e.target.value || undefined))}>
+                    <option value="">없음</option>
+                    {(sp?.experiencePoints ?? []).map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+                  </select>
+                </Field>
+                <Field label="들어올 때 이동 유형">
+                  <select value={st.transitionType ?? ''} onChange={(e) => edit((s) => (s[i].transitionType = (e.target.value || undefined) as TransitionType | undefined))}>
+                    <option value="">자동</option>
+                    {TRANSITIONS.map((t) => <option key={t} value={t}>{TRANSITION_LABEL[t]}</option>)}
+                  </select>
+                </Field>
+              </div>
+            </li>
+          );
+        })}
       </ol>
       <Field label="단계 추가">
-        <select value="" onChange={(e) => e.target.value && edit((t) => t.spaceIds.push(e.target.value))}>
+        <select value="" onChange={(e) => e.target.value && edit((s) => s.push({ id: `s${String(s.length + 1).padStart(2, '0')}`, spaceId: e.target.value }))}>
           <option value="">공간 선택…</option>
           {content.spaces.map((s) => <option key={s.id} value={s.id}>{label(s.id)}</option>)}
         </select>
@@ -500,6 +706,7 @@ function TourForm({ content, update }: { content: Content; update: (fn: (d: Cont
     </div>
   );
 }
+
 
 function Preview({ mode, floorId, spaceId, onClose }: { mode: 'pc' | 'mobile'; floorId: string; spaceId?: string; onClose: () => void }) {
   const size = mode === 'pc' ? { w: 1366, h: 820 } : { w: 390, h: 844 };

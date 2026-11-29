@@ -4,6 +4,7 @@ import { ArrowRight, X } from 'lucide-react';
 import type { Content, ContentIndex, Space } from '../content';
 import { asset } from '../content';
 import { go } from '../router';
+import { setIntent, takeIntent } from '../state';
 import { preloadImages, useCanHover, useIsMobile } from '../hooks';
 import { Header } from './Header';
 import { FloorStage } from './FloorStage';
@@ -19,6 +20,11 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
   const mobile = useIsMobile();
   const [hoverId, setHoverId] = useState<string>();
   const [enteringId, setEnteringId] = useState<string>();
+  // 공간에서 돌아왔다면, 그 공간 자리에서부터 축소되며 건물이 나타난다
+  const [returningId] = useState(() => {
+    const i = takeIntent();
+    return i?.kind === 'return' && i.spaceId ? i.spaceId : undefined;
+  });
   const tour = content.tours[0];
   const host = index.hostOf(floor.id);
 
@@ -53,6 +59,7 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
 
   const onEntered = useCallback((space: Space) => {
     setEnteringId(undefined);
+    setIntent({ kind: 'enter', spaceId: space.id });
     go({ view: 'space', spaceId: space.id });
   }, []);
 
@@ -85,6 +92,7 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
             highlightId={highlight}
             canHover={canHover}
             enteringId={enteringId}
+            returningId={returningId}
             loadingText={content.copy.loading}
             errorText={content.copy.imageError}
             onHover={setHoverId}
@@ -131,7 +139,7 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
       </main>
 
       <AnimatePresence>
-        {!canHover && selected && !enteringId && (
+        {!canHover && selected && !enteringId && selected.id !== returningId && (
           <motion.div
             className="preview-sheet"
             role="dialog"
@@ -149,7 +157,7 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
                 {floor.label}·{String(index.numberOf(selected)).padStart(2, '0')}
               </span>
               <strong>{selected.name}</strong>
-              {selected.description && <p>{selected.description}</p>}
+              {(selected.entranceCopy || selected.description) && <p>{selected.entranceCopy || selected.description}</p>}
               <button type="button" className="btn-primary" onClick={() => enter(selected)}>
                 공간 보기 <ArrowRight size={16} />
               </button>
