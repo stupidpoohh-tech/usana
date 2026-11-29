@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpen, Building2, Eye, EyeOff, Info, Map as MapIcon, Maximize2, Minus, Plus, RotateCcw, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Box, Building2, Eye, EyeOff, Info, Map as MapIcon, Maximize2, Minus, Plus, RotateCcw, Sparkles, X } from 'lucide-react';
 import type { Connection, Content, ContentIndex, DiscoverPoint, ExperiencePoint, Space, Tour, TransitionType } from '../content';
 import { EXPERIENCE_LABEL, inferTransition, stepsOf, viewpointsOf } from '../content';
 import { go } from '../router';
@@ -214,6 +214,11 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
             <span className="lucky-chip" title="온라인 투어용 가상 번호">
               오늘의 번호 <b>{pad(session.lucky)}</b>
             </span>
+          )}
+          {space.id === '1f-sauna' && (
+            <a className="tv-btn" href="#/3d" title="3D 공간 실험">
+              <Box size={16} /> <span>3D로 보기</span>
+            </a>
           )}
           <button type="button" className="tv-btn" onClick={() => setSheet('map')}>
             <MapIcon size={16} /> <span>지도</span>

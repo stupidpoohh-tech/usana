@@ -12,7 +12,8 @@ export type Route =
   | { view: 'building'; floorId?: string; spaceId?: string }
   | { view: 'space'; spaceId: string }
   | { view: 'journey'; tourId: string; step: number }
-  | { view: 'editor' };
+  | { view: 'editor' }
+  | { view: '3d' };
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
@@ -24,6 +25,8 @@ export function parseHash(hash: string): Route {
       return { view: 'journey', tourId: parts[1] ?? 'basic', step: Math.max(0, Number(parts[2] ?? 0) || 0) };
     case 'editor':
       return { view: 'editor' };
+    case '3d':
+      return { view: '3d' };
     case 'b':
       return { view: 'building', floorId: parts[1], spaceId: parts[2] };
   }
@@ -38,6 +41,8 @@ export function hrefOf(route: Route): string {
       return `#/j/${encodeURIComponent(route.tourId)}/${route.step}`;
     case 'editor':
       return '#/editor';
+    case '3d':
+      return '#/3d';
     case 'building':
       return ['#/b', route.floorId, route.spaceId].filter(Boolean).map(String).join('/');
   }

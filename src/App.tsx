@@ -7,6 +7,8 @@ import { JourneyDone, SpaceView } from './components/SpaceView';
 
 // 에디터는 개발 서버에서만 번들에 포함된다
 const Editor = import.meta.env.DEV ? lazy(() => import('./editor/Editor')) : null;
+// 3D PoC는 처음 열 때만 three.js를 불러온다
+const Tour3D = lazy(() => import('./three/Tour3D'));
 
 export default function App() {
   const route = useRoute();
@@ -22,6 +24,13 @@ export default function App() {
         </Suspense>
       ) : (
         <Building content={content} index={index} />
+      );
+      break;
+    case '3d':
+      view = (
+        <Suspense fallback={<div className="boot">USANA</div>}>
+          <Tour3D />
+        </Suspense>
       );
       break;
     case 'space':
