@@ -27,7 +27,8 @@ export function JourneyBar({
   const host = index.characterById.get(tour.hostId ?? '') ?? index.hostOf(here?.floorId);
 
   return (
-    <div className="journey-bar" role="region" aria-label={`${tour.title} 진행`}>
+    <div className="journey-bar" role="region" aria-label={`${tour.title} 진행`} style={{ ['--progress' as string]: `${((step + 1) / total) * 100}%` }}>
+      <span className="journey-progress" aria-hidden />
       <Host character={host} line={line} size={52} className="journey-host" />
 
       <div className="journey-mid">

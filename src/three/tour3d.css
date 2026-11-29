@@ -1,8 +1,9 @@
 .t3 {
+  height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--cream);
+  background: var(--white);
   overflow: hidden;
 }
 .t3-top {
@@ -10,9 +11,9 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  height: 56px;
+  height: 52px;
   padding: 0 14px 0 20px;
-  border-bottom: var(--stroke);
+  border-bottom: var(--hair);
 }
 .t3-brand {
   font-family: var(--display);
@@ -73,7 +74,8 @@
   max-width: calc(100% - 24px);
   padding: 6px 10px;
   background: rgba(255, 255, 255, 0.92);
-  border: var(--stroke);
+  border: 0;
+  color: var(--muted);
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
@@ -83,17 +85,18 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  box-shadow: 3px 3px 0 var(--ink);
+
 }
 .t3-marker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
+  height: 30px;
   padding: 0 12px 0 10px;
-  border: var(--stroke);
+  border: 0;
   border-radius: 999px;
-  font: 800 13px/1 var(--sans);
+  box-shadow: 0 1px 4px rgba(31, 26, 23, 0.22);
+  font: 600 12px/1 var(--sans);
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
@@ -103,7 +106,7 @@
   color: var(--white);
 }
 .t3-marker-look {
-  background: var(--yellow);
+  background: rgba(251, 244, 214, 0.96);
   color: var(--ink);
 }
 .t3-marker:hover {
@@ -123,7 +126,7 @@
   display: flex;
   gap: 6px;
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  border-top: var(--stroke);
+  border-top: var(--hair);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -135,7 +138,7 @@
   border: var(--stroke);
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .t3-views button.is-on {
   background: var(--red);

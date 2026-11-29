@@ -190,6 +190,19 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
       ? { type: active.point.type, x: active.point.hotspotX, y: active.point.hotspotY }
       : null;
 
+  const moveChips = space.connections.map((c, i) => {
+                          const key = c.targetSpaceId ?? `floor:${c.targetFloorId}`;
+                          if (space.connections.findIndex((x) => (x.targetSpaceId ?? `floor:${x.targetFloorId}`) === key) !== i) return null;
+                          const t = c.targetSpaceId ? index.spaceById.get(c.targetSpaceId) : undefined;
+                          const tf = c.targetFloorId ? index.floorById.get(c.targetFloorId) : undefined;
+                          if (!t && !tf) return null;
+                          return (
+                            <button key={i} type="button" className="chip chip-move" onClick={() => travel(c)}>
+                              <MoveIcon type={c.transitionType ?? inferTransition(index, space.id, c.targetSpaceId ?? '')} size={14} />
+                              <span>{t ? t.name : `${tf!.label} ${tf!.name}`}</span>
+                            </button>
+                          );
+                        });
   const discovers = space.discoverPoints ?? [];
   const experiences = space.experiencePoints ?? [];
   const usage = space.usageGuide;
@@ -324,11 +337,11 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
                 {entrance && <p className="tv-entrance">{entrance}</p>}
                 {host && wide && <Host character={host} line={space.host?.line} size={60} className="tv-host" idle={false} />}
 
-                {(space.story?.length || usage) && (
+                {(space.story?.length || usage || !wide) && (
                   <div className="tv-row">
-                    {space.story && space.story.length > 0 && (
+                    {((space.story && space.story.length > 0) || (!wide && (discovers.length > 0 || experiences.length > 0))) && (
                       <button type="button" className="chip-btn" onClick={() => setSheet('story')}>
-                        <BookOpen size={15} /> 이야기 더 보기
+                        <BookOpen size={15} /> {wide ? '이야기 더 보기' : '자세히 보기'}
                       </button>
                     )}
                     {usage && (
@@ -336,11 +349,12 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
                         <Info size={15} /> 이용 안내
                       </button>
                     )}
+                    {!wide && moveChips}
                   </div>
                 )}
 
                 {(experiences.length > 0 || discovers.length > 0) && (
-                  <div className="tv-group">
+                  <div className="tv-group tv-explore">
                     <h3>둘러보기</h3>
                     <div className="tv-chips">
                       {experiences.map((p) => (
@@ -358,24 +372,10 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
                   </div>
                 )}
 
-                {space.connections.length > 0 && (
+                {wide && space.connections.length > 0 && (
                   <div className="tv-group">
                     <h3>이어지는 곳</h3>
-                    <div className="tv-chips">
-                      {space.connections.map((c, i) => {
-                        const key = c.targetSpaceId ?? `floor:${c.targetFloorId}`;
-                        if (space.connections.findIndex((x) => (x.targetSpaceId ?? `floor:${x.targetFloorId}`) === key) !== i) return null;
-                        const t = c.targetSpaceId ? index.spaceById.get(c.targetSpaceId) : undefined;
-                        const tf = c.targetFloorId ? index.floorById.get(c.targetFloorId) : undefined;
-                        if (!t && !tf) return null;
-                        return (
-                          <button key={i} type="button" className="chip chip-move" onClick={() => travel(c)}>
-                            <MoveIcon type={c.transitionType ?? inferTransition(index, space.id, c.targetSpaceId ?? '')} size={14} />
-                            <span>{t ? t.name : `${tf!.label} ${tf!.name}`}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <div className="tv-chips">{moveChips}</div>
                   </div>
                 )}
 
@@ -407,8 +407,24 @@ function SpaceScreen({ content, index, space, journey, intent }: Props & { space
           <Sheet key="story" title={space.name} onClose={() => setSheet(null)} wide={wide}>
             <div className="story">
               {space.story?.map((p, i) => <p key={i}>{p}</p>)}
-              {discovers.length > 0 && (
+              {(experiences.length > 0 || discovers.length > 0) && (
                 <ul className="story-points">
+                  {experiences.map((p) => (
+                    <li key={p.id}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSheet(null);
+                          open({ kind: 'experience', point: p });
+                        }}
+                      >
+                        <strong>
+                          <Sparkles size={13} /> {p.label}
+                        </strong>
+                        <span>{p.description}</span>
+                      </button>
+                    </li>
+                  ))}
                   {discovers.map((p) => (
                     <li key={p.id}>
                       <button

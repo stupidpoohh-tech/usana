@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePanZoom } from '../usePanZoom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Minus, Plus, Maximize2 } from 'lucide-react';
+import { Eye, EyeOff, Minus, Plus, Maximize2 } from 'lucide-react';
 import type { ContentIndex, Floor, Space } from '../content';
 import { asset } from '../content';
 import { useFitBox } from '../hooks';
@@ -17,6 +17,8 @@ interface Props {
   enteringId?: string;
   returningId?: string;
   loadingText: string;
+  hotspotsVisible?: boolean;
+  onToggleHotspots?: () => void;
   errorText: string;
   onHover: (id?: string) => void;
   onHotspot: (space: Space) => void;
@@ -53,7 +55,7 @@ export function FloorStage(props: Props) {
 }
 
 function FloorCanvas({
-  floor, index, selectedId, highlightId, canHover, enteringId, returningId, loadingText, errorText, onHover, onHotspot, onEntered,
+  floor, index, selectedId, highlightId, canHover, enteringId, returningId, loadingText, errorText, onHover, onHotspot, onEntered, hotspotsVisible = true, onToggleHotspots,
 }: Props) {
   const [imgState, setImgState] = useState<'loading' | 'ready' | 'error'>('loading');
   const outer = useRef<HTMLDivElement>(null);
@@ -111,7 +113,7 @@ function FloorCanvas({
             onLoad={() => setImgState('ready')}
             onError={() => setImgState('error')}
           />
-          {spaces.map((space) => {
+          {hotspotsVisible && spaces.map((space) => {
             const n = index.numberOf(space);
             const active = space.id === selectedId;
             const lit = space.id === highlightId;
@@ -132,7 +134,7 @@ function FloorCanvas({
                   onBlur={() => onHover(undefined)}
                   onClick={() => onHotspot(space)}
                 >
-                  {String(n).padStart(2, '0')}
+                  {n}
                 </button>
                 {canHover && lit && !enteringId && <HoverCard space={space} floor={floor} n={n} />}
               </div>
@@ -148,20 +150,23 @@ function FloorCanvas({
         </div>
       )}
 
+    </div>
       <div className="zoom-ctl" onPointerDown={(e) => e.stopPropagation()}>
         <button type="button" aria-label="확대" onClick={() => pz.zoomBy(1.5)} disabled={pz.s >= MAX_S - 0.01}>
-          <Plus size={16} />
+          <Plus size={15} />
         </button>
         <button type="button" aria-label="축소" onClick={() => pz.zoomBy(1 / 1.5)} disabled={pz.s <= 1.01}>
-          <Minus size={16} />
+          <Minus size={15} />
         </button>
-        {pz.s > 1.01 && (
-          <button type="button" aria-label="전체 보기" onClick={pz.reset}>
-            <Maximize2 size={14} />
+        <button type="button" aria-label="처음 크기로" onClick={pz.reset} disabled={pz.s <= 1.01}>
+          <Maximize2 size={13} />
+        </button>
+        {onToggleHotspots && (
+          <button type="button" aria-label={hotspotsVisible ? '번호 숨기기' : '번호 보기'} aria-pressed={hotspotsVisible} onClick={onToggleHotspots}>
+            {hotspotsVisible ? <Eye size={15} /> : <EyeOff size={15} />}
           </button>
         )}
       </div>
-    </div>
     </div>
   );
 }
