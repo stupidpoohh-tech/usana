@@ -2,14 +2,59 @@
   "version": 1,
   "defaultFloorId": "1f",
   "copy": {
+    "brandTitle": "우사나 한 바퀴",
     "welcome": "오늘은 어디서 땀 흘려볼까요?",
-    "welcomeSub": "구석구석 둘러보세요. 번호를 누르면 그 자리로 들어갑니다.",
+    "welcomeSub": "궁금한 곳을 콕 눌러보세요.",
     "spaceFallback": "여기는 어떤 곳일까요? 사진과 이야기가 곧 채워집니다.",
     "mediaPending": "이 자리에 실제 사진이 걸릴 예정입니다.",
-    "tourCta": "사우나 한 바퀴",
+    "tourCta": "우사나 한 바퀴",
     "tourCtaSub": "처음이라면 순서대로 둘러보세요.",
-    "tourDone": "한 바퀴 다 돌았습니다. 잠깐 식혔다 갈까요?"
+    "journeyUp": "이번엔 위층으로!",
+    "journeyDown": "이번엔 아래층으로!",
+    "journeySame": "여기도 한번 가볼까요?",
+    "journeyLast": "마지막 공간입니다.",
+    "tourDone": "우사나 한 바퀴, 끝!",
+    "tourDoneSub": "구석구석 잘 둘러보셨나요? 다음에는 진짜 우사나에서 만나요.",
+    "place": "각박한 서울 다정한 마포구",
+    "address": "서울시 마포구 서교동 481-11",
+    "instagram": "usana_sauna",
+    "loading": "데우는 중…",
+    "notFound": "이 공간은 아직 지도에 없습니다.",
+    "imageError": "이미지를 불러오지 못했습니다."
   },
+  "characters": [
+    {
+      "id": "tomato",
+      "label": "토마토",
+      "image": "/characters/tomato.webp",
+      "color": "#EF3B23"
+    },
+    {
+      "id": "cucumber",
+      "label": "오이",
+      "image": "/characters/cucumber.webp",
+      "color": "#4FAE57"
+    },
+    {
+      "id": "grapefruit",
+      "label": "자몽",
+      "image": "/characters/grapefruit.webp",
+      "color": "#F3B7B7"
+    },
+    {
+      "id": "lemon",
+      "label": "레몬",
+      "image": "/characters/lemon.webp",
+      "color": "#F4D35E"
+    },
+    {
+      "id": "banana",
+      "label": "바나나",
+      "image": "/characters/banana.webp",
+      "color": "#F4D35E"
+    }
+  ],
+  "lineupImage": "/characters/lineup.webp",
   "floors": [
     {
       "id": "b1",
@@ -25,7 +70,8 @@
         "b1-bath",
         "b1-shower",
         "b1-locker"
-      ]
+      ],
+      "hostId": "cucumber"
     },
     {
       "id": "1f",
@@ -43,7 +89,8 @@
         "1f-deck",
         "1f-garden",
         "1f-pool"
-      ]
+      ],
+      "hostId": "tomato"
     },
     {
       "id": "2f",
@@ -61,7 +108,8 @@
         "2f-plunge",
         "2f-terrace",
         "2f-rest"
-      ]
+      ],
+      "hostId": "lemon"
     },
     {
       "id": "3f",
@@ -76,7 +124,8 @@
         "3f-lounge",
         "3f-bar",
         "3f-terrace"
-      ]
+      ],
+      "hostId": "banana"
     }
   ],
   "spaces": [
@@ -414,7 +463,8 @@
         "3f-lounge",
         "3f-bar"
       ],
-      "stepNotes": {}
+      "stepNotes": {},
+      "hostId": "grapefruit"
     }
   ]
 }

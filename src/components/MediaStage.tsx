@@ -211,7 +211,7 @@ function Pending({ floor, space, text }: { floor: Floor; space: Space; text: str
     <div className="media-pending">
       <FloorCrop floor={floor} x={space.hotspotX} y={space.hotspotY} zoom={2.6} />
       <div className="media-pending-note">
-        <Steam size={20} />
+        <Steam size={18} />
         <span>{text}</span>
       </div>
     </div>

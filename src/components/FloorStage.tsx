@@ -14,6 +14,8 @@ interface Props {
   highlightId?: string;
   canHover: boolean;
   enteringId?: string;
+  loadingText: string;
+  errorText: string;
   onHover: (id?: string) => void;
   onHotspot: (space: Space) => void;
   onEntered: (space: Space) => void;
@@ -49,8 +51,9 @@ export function FloorStage(props: Props) {
 }
 
 function FloorCanvas({
-  floor, index, selectedId, highlightId, canHover, enteringId, onHover, onHotspot, onEntered,
+  floor, index, selectedId, highlightId, canHover, enteringId, loadingText, errorText, onHover, onHotspot, onEntered,
 }: Props) {
+  const [imgState, setImgState] = useState<'loading' | 'ready' | 'error'>('loading');
   const outer = useRef<HTMLDivElement>(null);
   const box = useFitBox(outer, floor.imageWidth / floor.imageHeight);
   const pz = usePanZoom(box.w, box.h);
@@ -97,6 +100,11 @@ function FloorCanvas({
             height={floor.imageHeight}
             alt={`${floor.label} ${floor.name} 건축 아이소메트릭 모형`}
             draggable={false}
+            ref={(el) => {
+              if (el?.complete && el.naturalWidth && imgState === 'loading') setImgState('ready');
+            }}
+            onLoad={() => setImgState('ready')}
+            onError={() => setImgState('error')}
           />
           {spaces.map((space) => {
             const n = index.numberOf(space);
@@ -127,6 +135,13 @@ function FloorCanvas({
           })}
         </div>
       </motion.div>
+
+      {imgState !== 'ready' && (
+        <div className={`stage-status ${imgState}`} role="status">
+          {index.hostOf(floor.id) && <img src={index.hostOf(floor.id)!.image} alt="" />}
+          <span>{imgState === 'error' ? errorText : loadingText}</span>
+        </div>
+      )}
 
       <div className="zoom-ctl" onPointerDown={(e) => e.stopPropagation()}>
         <button type="button" aria-label="확대" onClick={() => pz.zoomBy(1.5)} disabled={pz.s >= MAX_S - 0.01}>
@@ -162,10 +177,11 @@ function HoverCard({ space, floor, n }: { space: Space; floor: Floor; n: number 
         {cover ? <img src={asset(cover)} alt="" /> : <FloorCrop floor={floor} x={space.hotspotX} y={space.hotspotY} zoom={3.2} />}
       </div>
       <div className="hover-card-body">
-        <span className="num">
+        <span className="code">
           {floor.label}·{String(n).padStart(2, '0')}
         </span>
         <strong>{space.name}</strong>
+        {space.description && <p>{space.description}</p>}
       </div>
     </motion.div>
   );

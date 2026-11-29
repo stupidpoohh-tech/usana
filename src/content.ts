@@ -66,6 +66,16 @@ export interface Floor {
   imageHeight: number;
   description: string;
   spaceIds: string[];
+  /** 이 층을 안내하는 캐릭터 (공식 대응 관계 확인 전 임시) */
+  hostId?: string;
+}
+
+export interface Character {
+  id: string;
+  /** 대체 텍스트용 이름. 공식 캐릭터 이름이 확인되면 교체 */
+  label: string;
+  image: string;
+  color: string;
 }
 
 export interface Tour {
@@ -75,22 +85,38 @@ export interface Tour {
   spaceIds: string[];
   /** spaceId → 해당 단계에서 보여줄 한 줄 (선택) */
   stepNotes?: Record<string, string>;
+  /** 투어에 동행하는 캐릭터 */
+  hostId?: string;
 }
 
 export interface Copy {
+  brandTitle: string;
   welcome: string;
   welcomeSub: string;
   spaceFallback: string;
   mediaPending: string;
   tourCta: string;
   tourCtaSub: string;
+  journeyUp: string;
+  journeyDown: string;
+  journeySame: string;
+  journeyLast: string;
   tourDone: string;
+  tourDoneSub: string;
+  place: string;
+  address: string;
+  instagram: string;
+  loading: string;
+  notFound: string;
+  imageError: string;
 }
 
 export interface Content {
   version: number;
   defaultFloorId: string;
   copy: Copy;
+  characters: Character[];
+  lineupImage?: string;
   floors: Floor[];
   spaces: Space[];
   tours: Tour[];
@@ -127,7 +153,9 @@ export function makeIndex(content: Content) {
   const spacesOf = (floorId: string) =>
     (floorById.get(floorId)?.spaceIds ?? []).map((id) => spaceById.get(id)).filter(Boolean) as Space[];
   const numberOf = (space: Space) => (floorById.get(space.floorId)?.spaceIds.indexOf(space.id) ?? 0) + 1;
-  return { spaceById, floorById, spacesOf, numberOf };
+  const characterById = new Map((content.characters ?? []).map((c) => [c.id, c]));
+  const hostOf = (floorId?: string) => characterById.get(floorById.get(floorId ?? '')?.hostId ?? '') ?? content.characters?.[0];
+  return { spaceById, floorById, spacesOf, numberOf, characterById, hostOf };
 }
 
 export type ContentIndex = ReturnType<typeof makeIndex>;

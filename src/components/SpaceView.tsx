@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, CornerDownRight, RotateCcw, SkipForward } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw, SkipForward } from 'lucide-react';
 import type { Connection, Content, ContentIndex, Space, Tour } from '../content';
 import { CATEGORY_LABEL, asset, mediaOf } from '../content';
 import { go } from '../router';
@@ -9,7 +9,8 @@ import { Header } from './Header';
 import { MediaStage } from './MediaStage';
 import { MiniMap } from './MiniMap';
 import { JourneyBar } from './JourneyBar';
-import { CategoryMotif, Footprint, Steam } from './Motifs';
+import { CategoryMotif } from './Motifs';
+import { Host } from './Host';
 
 interface Props {
   content: Content;
@@ -19,11 +20,13 @@ interface Props {
 }
 
 const firstImage = (s?: Space) => s && asset(s.coverImage || mediaOf(s).map((m) => (m.type === 'image' ? m.src : m.poster)).find(Boolean));
+const pad = (n: number) => String(n).padStart(2, '0');
 
 export function SpaceView({ content, index, spaceId, journey }: Props) {
   const space = index.spaceById.get(spaceId);
   const [transit, setTransit] = useState<{ video: string; target: string }>();
   const scroller = useRef<HTMLDivElement>(null);
+  const tourId = content.tours[0]?.id;
 
   // 공간을 옮기면 정보 영역을 맨 위로
   useEffect(() => {
@@ -41,12 +44,11 @@ export function SpaceView({ content, index, spaceId, journey }: Props) {
   if (!space) {
     return (
       <div className="page">
-        <Header active="space" tourId={content.tours[0]?.id} />
+        <Header active="space" tourId={tourId} title={content.copy.brandTitle} />
         <main className="space-missing">
-          <Steam size={32} />
-          <p>이 공간은 아직 지도에 없습니다.</p>
+          <Host character={index.hostOf(content.defaultFloorId)} line={content.copy.notFound} size={120} side="top" />
           <a className="btn-primary" href="#/">
-            건물로 돌아가기
+            건물 전체 보기
           </a>
         </main>
       </div>
@@ -73,11 +75,11 @@ export function SpaceView({ content, index, spaceId, journey }: Props) {
 
   return (
     <div className={`page page-space ${journey ? 'has-journey' : ''}`}>
-      <Header active={journey ? 'journey' : 'space'} tourId={content.tours[0]?.id} />
+      <Header active={journey ? 'journey' : 'space'} tourId={tourId} title={content.copy.brandTitle} />
       <main className="space">
         <div className="space-back">
           <button type="button" className="btn-ghost" onClick={() => go({ view: 'building', floorId: floor.id, spaceId: space.id })}>
-            <ArrowLeft size={16} /> 건물로 돌아가기
+            <ArrowLeft size={16} /> 건물 전체 보기
           </button>
         </div>
 
@@ -87,12 +89,12 @@ export function SpaceView({ content, index, spaceId, journey }: Props) {
 
         <div className="space-info" ref={scroller}>
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={space.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+            <motion.div key={space.id} className="space-info-main" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
               <div className="space-title">
                 <span className="space-code">
                   {floor.label}
                   <i>·</i>
-                  {String(n).padStart(2, '0')}
+                  {pad(n)}
                 </span>
                 <h1>{space.name}</h1>
                 <span className="space-cat">
@@ -101,7 +103,11 @@ export function SpaceView({ content, index, spaceId, journey }: Props) {
               </div>
 
               {note && <p className="space-note">{note}</p>}
-              <p className={`space-desc ${space.description ? '' : 'is-pending'}`}>{space.description || content.copy.spaceFallback}</p>
+              {space.description ? (
+                <p className="space-desc">{space.description}</p>
+              ) : (
+                <Host character={index.hostOf(floor.id)} line={content.copy.spaceFallback} size={64} className="space-host" idle={false} />
+              )}
 
               {space.features.length > 0 && (
                 <ul className="space-features">
@@ -122,12 +128,14 @@ export function SpaceView({ content, index, spaceId, journey }: Props) {
                       return (
                         <li key={c.targetSpaceId}>
                           <button type="button" onClick={() => onConnection(c)}>
-                            <CornerDownRight size={16} />
+                            <span className="space-links-code">
+                              {tf.label}·{pad(index.numberOf(t))}
+                            </span>
                             <span>
                               <strong>{t.name}</strong>
-                              <small>{c.label ?? `${tf.label}·${String(index.numberOf(t)).padStart(2, '0')}`}</small>
+                              {c.label && <small>{c.label}</small>}
                             </span>
-                            <ArrowRight size={16} />
+                            <ArrowUpRight size={18} />
                           </button>
                         </li>
                       );
@@ -139,16 +147,20 @@ export function SpaceView({ content, index, spaceId, journey }: Props) {
               {!journey && siblings.length > 1 && (
                 <nav className="space-siblings" aria-label={`${floor.label}의 다른 공간`}>
                   <button type="button" onClick={() => moveTo(prev.id)}>
-                    <ArrowLeft size={14} />
+                    <small>
+                      <ArrowLeft size={12} /> 이전 공간
+                    </small>
                     <span>
-                      <small>{String(index.numberOf(prev)).padStart(2, '0')}</small> {prev.name}
+                      <b>{pad(index.numberOf(prev))}</b> {prev.name}
                     </span>
                   </button>
                   <button type="button" onClick={() => moveTo(next.id)}>
+                    <small>
+                      다음 공간 <ArrowRight size={12} />
+                    </small>
                     <span>
-                      <small>{String(index.numberOf(next)).padStart(2, '0')}</small> {next.name}
+                      <b>{pad(index.numberOf(next))}</b> {next.name}
                     </span>
-                    <ArrowRight size={14} />
                   </button>
                 </nav>
               )}
@@ -159,7 +171,7 @@ export function SpaceView({ content, index, spaceId, journey }: Props) {
         </div>
       </main>
 
-      {journey && <JourneyBar tour={journey.tour} step={journey.step} index={index} />}
+      {journey && <JourneyBar content={content} tour={journey.tour} step={journey.step} index={index} />}
 
       <AnimatePresence>
         {transit && (
@@ -175,26 +187,44 @@ export function SpaceView({ content, index, spaceId, journey }: Props) {
   );
 }
 
+/** 투어 종료: 작은 기념 엽서 */
 export function JourneyDone({ content, tour }: { content: Content; tour: Tour }) {
+  const c = content.copy;
   return (
-    <div className="page">
-      <Header active="journey" tourId={tour.id} />
+    <div className="page page-done">
+      <Header active="journey" tourId={tour.id} title={c.brandTitle} />
       <main className="journey-done">
-        <div className="journey-done-steps" aria-hidden>
-          {tour.spaceIds.map((id, i) => (
-            <Footprint key={id + i} size={14} style={{ transform: `rotate(90deg) ${i % 2 ? 'scaleX(-1) translateX(5px)' : ''}` }} />
-          ))}
-        </div>
-        <h1>{content.copy.tourDone}</h1>
-        <p>{tour.spaceIds.length}곳을 지나왔습니다.</p>
-        <div className="journey-done-ctl">
-          <a className="btn-primary" href="#/b">
-            건물로 돌아가기 <ArrowRight size={16} />
-          </a>
-          <a className="btn-ghost" href={`#/j/${tour.id}/0`}>
-            <RotateCcw size={16} /> 처음부터 다시
-          </a>
-        </div>
+        <motion.article
+          className="postcard"
+          initial={{ opacity: 0, y: 24, rotate: -1.5 }}
+          animate={{ opacity: 1, y: 0, rotate: -1 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="postcard-band" aria-hidden>
+            <span>USANA SAUNA HOUSE</span>
+            <span>{c.brandTitle}</span>
+            <span>USANA SAUNA HOUSE</span>
+          </div>
+          {content.lineupImage && <img className="postcard-lineup" src={content.lineupImage} alt="우사나 캐릭터들" />}
+          <h1>{c.tourDone}</h1>
+          <p>{c.tourDoneSub}</p>
+          <p className="postcard-count">{tour.spaceIds.length}곳을 지나왔습니다.</p>
+          <div className="postcard-ctl">
+            <a className="btn-primary" href="#/b">
+              건물 전체 보기 <ArrowRight size={16} />
+            </a>
+            <a className="btn-ghost" href={`#/j/${tour.id}/0`}>
+              <RotateCcw size={16} /> 처음부터 다시
+            </a>
+          </div>
+          <footer className="postcard-foot">
+            <span className="hand">{c.place}</span>
+            <span>{c.address}</span>
+            <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noreferrer">
+              @{c.instagram}
+            </a>
+          </footer>
+        </motion.article>
       </main>
     </div>
   );

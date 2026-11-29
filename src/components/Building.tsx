@@ -10,7 +10,7 @@ import { FloorStage } from './FloorStage';
 import { FloorSwitch } from './FloorSwitch';
 import { SpaceList } from './SpaceList';
 import { FloorCrop } from './FloorCrop';
-import { Footprint, Thermometer } from './Motifs';
+import { Host } from './Host';
 
 export function Building({ content, index, floorId, spaceId }: { content: Content; index: ContentIndex; floorId?: string; spaceId?: string }) {
   const selected = spaceId ? index.spaceById.get(spaceId) : undefined;
@@ -20,6 +20,7 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
   const [hoverId, setHoverId] = useState<string>();
   const [enteringId, setEnteringId] = useState<string>();
   const tour = content.tours[0];
+  const host = index.hostOf(floor.id);
 
   // 층 전환 방향 (위로 +1, 아래로 -1)
   const order = content.floors.findIndex((f) => f.id === floor.id);
@@ -31,11 +32,14 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
   }
   const direction = dirRef.current;
 
-  // 다른 층 이미지는 가볍게 미리 받아둔다
+  // 다른 층 이미지와 캐릭터는 가볍게 미리 받아둔다
   useEffect(() => {
-    const t = setTimeout(() => preloadImages(content.floors.map((f) => (mobile ? f.imageSmall ?? f.image : f.image))), 600);
+    const t = setTimeout(
+      () => preloadImages([...content.floors.map((f) => (mobile ? f.imageSmall ?? f.image : f.image)), ...content.characters.map((c) => c.image)]),
+      600,
+    );
     return () => clearTimeout(t);
-  }, [content.floors, mobile]);
+  }, [content.floors, content.characters, mobile]);
 
   const selectFloor = (id: string) => {
     setHoverId(undefined);
@@ -58,10 +62,11 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
   };
 
   const highlight = hoverId ?? selected?.id;
+  const cover = selected && (selected.coverImage || selected.photos[0]?.src);
 
   return (
     <div className="page page-building">
-      <Header active="building" tourId={tour?.id} />
+      <Header active="building" tourId={tour?.id} title={content.copy.brandTitle} />
       <main className="building">
         <div className="building-intro">
           <h1>{content.copy.welcome}</h1>
@@ -80,6 +85,8 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
             highlightId={highlight}
             canHover={canHover}
             enteringId={enteringId}
+            loadingText={content.copy.loading}
+            errorText={content.copy.imageError}
             onHover={setHoverId}
             onHotspot={onHotspot}
             onEntered={onEntered}
@@ -91,13 +98,12 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
         <aside className="building-panel">
           <div className="panel-floor">
             <FloorIndicator label={floor.label} direction={direction} />
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={floor.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-                <strong>{floor.name}</strong>
-                <p>{floor.description}</p>
-              </motion.div>
-            </AnimatePresence>
+            <div className="panel-floor-meta">
+              <strong>{floor.name}</strong>
+              <span>{floor.spaceIds.length}곳</span>
+            </div>
           </div>
+          <Host character={host} line={floor.description} size={mobile ? 52 : 92} className="panel-host" />
           <SpaceList
             floor={floor}
             index={index}
@@ -109,22 +115,17 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
           />
           {tour && (
             <a className="tour-cta" href={`#/j/${tour.id}/0`}>
-              <span className="tour-cta-steps" aria-hidden>
-                <Footprint size={16} />
-                <Footprint size={16} />
-                <Footprint size={16} />
-              </span>
+              {index.characterById.get(tour.hostId ?? '') && (
+                <img className="tour-cta-host" src={index.characterById.get(tour.hostId!)!.image} alt="" />
+              )}
               <span className="tour-cta-text">
                 <strong>{content.copy.tourCta}</strong>
                 <small>{content.copy.tourCtaSub}</small>
               </span>
-              <ArrowRight size={20} />
+              <span className="tour-cta-go">
+                투어 시작 <ArrowRight size={16} />
+              </span>
             </a>
-          )}
-          {!mobile && (
-            <p className="panel-note">
-              <Thermometer size={16} /> 뜨거운 곳도, 차가운 곳도 있습니다.
-            </p>
           )}
         </aside>
       </main>
@@ -138,22 +139,19 @@ export function Building({ content, index, floorId, spaceId }: { content: Conten
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ type: 'spring', damping: 32, stiffness: 360 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            <button className="preview-sheet-media" type="button" onClick={() => enter(selected)} aria-label={`${selected.name} 들어가 보기`}>
-              {selected.coverImage || selected.photos[0]?.src ? (
-                <img src={asset(selected.coverImage || selected.photos[0].src)} alt="" />
-              ) : (
-                <FloorCrop floor={floor} x={selected.hotspotX} y={selected.hotspotY} zoom={3} />
-              )}
+            <button className="preview-sheet-media" type="button" onClick={() => enter(selected)} aria-label={`${selected.name} 공간 보기`}>
+              {cover ? <img src={asset(cover)} alt="" /> : <FloorCrop floor={floor} x={selected.hotspotX} y={selected.hotspotY} zoom={3} />}
             </button>
             <div className="preview-sheet-body">
-              <span className="num">
+              <span className="code">
                 {floor.label}·{String(index.numberOf(selected)).padStart(2, '0')}
               </span>
               <strong>{selected.name}</strong>
+              {selected.description && <p>{selected.description}</p>}
               <button type="button" className="btn-primary" onClick={() => enter(selected)}>
-                들어가 보기 <ArrowRight size={16} />
+                공간 보기 <ArrowRight size={16} />
               </button>
             </div>
             <button type="button" className="preview-sheet-close" aria-label="닫기" onClick={() => go({ view: 'building', floorId: floor.id }, true)}>
